@@ -1,0 +1,20 @@
+# Kibana panosundaki (kanit/kibana-pano.png) değerlerin Elasticsearch'ten doğrudan sorgusu
+# Tarih (UTC): 2026-12-11T15:50:09Z · pano zaman aralığı 2026-12-11 12:55–14:45 UTC (bütün akış deneyleri E1–E6)
+# Pano kurulumu: analiz/kibana_pano_kur.py · görüntü: analiz/ekran_goruntusu.py (ekransız Chromium)
+
+kritik stoktaki magaza-urun (stok_guncel, kritik:true):
+{"count":3663,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0}}
+stok uyarisi sayisi:
+{"count":5140,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0}}
+reddedilen satis sayisi:
+{"count":79092,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0}}
+uyari gecikmesi yuzdelikleri (ms, tum deneyler birlikte; kart kosulu E1 icin p99 = 14,0 s -> kanit/akis_deneyleri.csv):
+{'50.0': 8132, '95.0': 13208, '99.0': 36921} max 78677
+net ciro ilk 3 magaza (ciro_saatlik_gecici, sum net_ciro):
+ magaza 16 132070347.25
+ magaza 5 130642255.58
+ magaza 18 88517737.01
+en cok reddedilen 3 urun:
+ urun 14 1296
+ urun 18 1107
+ urun 12 1101

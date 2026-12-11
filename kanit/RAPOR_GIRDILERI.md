@@ -126,7 +126,7 @@ en iyi yapıyor (1,16) ama ürün bazında toplamayı iki aşamalı yapmayı ger
   değil). PACELC: P→A, E→L.
 - **S3/Delta: C** (Delta commit atomik, okuyucu tutarlı anlık görüntü görür); PACELC: P→C, E→C.
 
-## Z5 — Toplu hat (10 puan) ✅ (Spark UI görüntüsü 👤)
+## Z5 — Toplu hat (10 puan) ✅ (Spark UI: `kanit/spark-ui-1.png`, `spark-ui-2-sql.png`)
 
 `is/toplu_is.py` (çıktı `kanit/toplu_is.txt`, 47 s): şema elle (çıkarım yok) → kirli veri ayrımı → Parquet → Delta
 → **join** (`urunler.csv`, `magazalar.csv`) → 2 soru.
@@ -207,7 +207,7 @@ atılan). Geçersiz (kirli) olaylar ayrı sayılır.
   mesaj/2 olay, ES'te tekil: stok 9, 1 uyarı, 1 red; ham ciro 220 ↔ tekil 110) ve E4 (0 kayıp, 0 çift karar).
   "En fazla bir kez" olmaz: kayıp sınırı %1 ve stok/para verisi — kaybolan satış stoku yanlış bırakır.
 
-## Z6 — Servis deposu (4 puan) ✅ · Z9 — Pano (3 puan) 🟡 (👤 Kibana görüntüsü)
+## Z6 — Servis deposu (4 puan) ✅ · Z9 — Pano (3 puan) ✅ (`kanit/kibana-pano.png`)
 
 **Erişim desenleri** (`kanit/z6_ciro_sorgu.csv` — akış ES'e yazarken, 100 ısınma + 1000 ölçüm, tek istemci):
 
@@ -226,9 +226,12 @@ var, pano yok). ES seçildi: nokta GET + toplama + Kibana tek yerde. Anahtar tas
 (kategorik, monoton değil → sıcak shard yok); ciro belgesi `magaza:saat`. Bedel: ES işlem garantisi yok → stok
 tutarlılığı tek yazıcıya (akış işi) dayanıyor.
 
-**Z9:** Kibana veri görünümleri `stok_*`, `satis_reddedilen`, `ciro_saatlik_*`; panoda örn. kritik stok sayısı (şu an
-3.663 / 10.000 mağaza-ürün kritik), saatlik net ciro (mağaza), son uyarılar, red sayısı. Güncelleme: akış 10 s'de bir
-yazar; veri ES'ten. Ekran görüntüsü **alınmadı — 👤**. Anlık belge sayıları (14:45 UTC): stok_guncel 10.000,
+**Z9:** Pano `analiz/kibana_pano_kur.py` ile API'den kurulur (5 veri görünümü + 8 Lens paneli; elle tıklama yok, tekrar
+çalıştırılabilir). Paneller: kritik stoktaki mağaza·ürün **3.663** / 10.000, stok uyarısı **5.140**, uyarı gecikmesi
+p99 **36.921 ms** (E1–E6 birlikte — E4 çökme ve E6 Kafka kesintisi dahil; kart koşulu E1'de p99 13.954 ms), reddedilen
+satış **79.092**, uyarılar ve redler zaman içinde, en yüksek net cirolu 10 mağaza (ilk: mağaza 16, 132.070.347 TL),
+en çok reddedilen ürünler (ilk: ürün 14, 1.296). Değerlerin ES sorgusu: `kanit/kibana_pano_degerleri.txt`.
+Güncelleme: akış 10 s'de bir yazar; veri ES'ten. Görüntü: `kanit/kibana-pano.png`. Anlık belge sayıları (14:45 UTC): stok_guncel 10.000,
 stok_uyarilari 5.140, satis_reddedilen 79.092, ciro_saatlik_gecici 38, ciro_saatlik_kesin 18.
 
 ## Z10 — Veri kalitesi (7 puan) ✅
@@ -289,7 +292,6 @@ Ortam deneylerden sonra sağlıklı: Kafka `healthy` (`kirilma-deneyi.txt` sonu)
 
 | Kalem | Durum | Neden |
 |---|---|---|
-| `kanit/ortam.png`, `spark-ui-1.png`, Kibana pano görüntüsü | **Yok — 👤** | Ekran görüntüsünü YZ alamaz. Spark UI için: `spark-submit is/toplu_is.py --sablon satis --ui-bekle 300` → `http://localhost:4040` |
 | H1 eşik tablosu (Z1) | Yok | Ders notunda; depoda değil |
 | Kısa watermark (2 dk) deneyi | Yapılmadı | Zaman; E3 ödünleşimi gösteriyor |
 | 800 olay/s üstü kırılma noktası, RF=3 acks bedeli, eşzamanlı ES okuma yükü | Ölçülmedi | Tek makine / zaman |
@@ -302,7 +304,9 @@ Ortam deneylerden sonra sağlıklı: Kafka `healthy` (`kirilma-deneyi.txt` sonu)
 
 | Dosya | Yer |
 |---|---|
-| `kanit/ortam.png` (👤 `./dogrula.sh --tam` çıktısı; metni `dogrula-tam.txt`) | Ek: ortam kanıtı |
-| `kanit/spark-ui-1.png` (👤) | Bölüm 7 (Z5) — aşamalar, shuffle |
-| Kibana pano (👤) | Bölüm 9 (Z9) |
+| `kanit/ortam.png` — resmî imajlarla `docker compose ps` + `./dogrula.sh --tam` çıktısı (gerçek çıktı terminal görünümlü sayfaya basılıp görüntülendi; metni `dogrula-tam.txt`) | Ek: ortam kanıtı |
+| `kanit/spark-ui-1.png` (Jobs), `kanit/spark-ui-2-sql.png` (SQL/DataFrame, 36 sorgu) — `toplu_is.py --ui-bekle` sırasında | Bölüm 7 (Z5) — işler, süreler |
+| `kanit/kibana-pano.png` — "BSM 461 — Satış/Stok Takibi" panosu | Bölüm 9 (Z9) |
+
+Görüntüler `analiz/ekran_goruntusu.py` ile ekransız Chromium'da (Playwright) alındı; sayfalar gerçek Spark UI ve Kibana.
 | `kanit/grafik1..4_*.png` | Bölüm 10 (Z10), Şekil 1–4 |

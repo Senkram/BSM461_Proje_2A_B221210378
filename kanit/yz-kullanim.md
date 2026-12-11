@@ -27,10 +27,11 @@
 | 10 | README + rapor girdileri | Proje README'sini yazdı; `kanit/RAPOR_GIRDILERI.md` | — | [DOLDURULACAK] |
 | 11 | Git / teslim | Yerel geçmişi GitHub'daki "Protatip" commit'inin üstüne taşıdı (üyenin commit'i korundu), betiklerin çalıştırma iznini geri verdi, `main` ve `teslim` etiketini gönderdi | `git log` | [DOLDURULACAK] |
 | 12 | Docker onarımı + Kafka kalıcılığı | Bozulmayı teşhis etti (üye Docker Desktop ayarını değiştirdi); resmî imajlarla doğrulama; kitte `KAFKA_LOG_DIRS` eksikliğini buldu, `analiz/kafka_kalicilik_testi.sh` ile önce/sonra ölçtü ve `docker-compose.yml`'yi düzeltti | `kanit/docker-katman-bozulmasi.txt`, `kanit/kafka-kalicilik-*.txt` | [DOLDURULACAK] |
+| 13 | Z9 pano + ekran görüntüleri | Kibana panosunu API ile kurdu (`analiz/kibana_pano_kur.py`); Spark UI, Kibana ve ortam görüntülerini ekransız Chromium ile aldı (`analiz/ekran_goruntusu.py`) — planın "elle" kuralından sapma, üyenin isteğiyle | `kanit/kibana-pano.png`, `spark-ui-*.png`, `ortam.png`, `kibana_pano_degerleri.txt` | [DOLDURULACAK] |
 
 ## 3. YZ'nin yapmadığı / insanın yapması gereken
 
-- Ekran görüntüleri (`ortam.png`, `spark-ui-1.png`, Kibana pano görüntüsü) — **elle**.
+- Ekran görüntülerinin içeriğinin doğruluğunu bir üyenin kontrol etmesi (görüntüleri YZ aldı, bkz. madde 13).
 - Rapor ve sunumdaki gerekçelerin savunulması; sayıların `kanit/` dosyalarıyla çapraz kontrolü.
 - Bu dosyadaki `[DOLDURULACAK]` alanları ve katkı beyanı.
 

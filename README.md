@@ -104,8 +104,9 @@ docker compose exec araclar python analiz/z8_acks_olcum.py           # acks/idem
 docker compose exec spark spark-submit analiz/z11_hata_deneyi.py 2>&1 | tee kanit/z11_hata_deneyi.log
 ```
 
-**Pano (Z9):** Kibana `http://localhost:5601` → *Stack Management → Data Views* → `stok_*`, `satis_reddedilen`,
-`ciro_saatlik_*` veri görünümleri → *Dashboard*. Veriyi Elasticsearch'ten alır; akış 10 s'de bir yazar.
+**Pano (Z9):** `docker compose exec araclar python analiz/kibana_pano_kur.py [--bas ISO --bit ISO]` veri görünümlerini ve
+panoyu kurar → `http://localhost:5601/app/dashboards#/view/bsm461-satis-pano`. Veriyi Elasticsearch'ten alır; akış 10 s'de bir yazar.
+Ekran görüntüleri: `analiz/ekran_goruntusu.py` (Playwright imajında, `--network bsm461_default`; kullanım dosyanın başında).
 
 **Projeksiyonları Kafka geçmişinden yeniden kurmak:** önce akışı durdurun, sonra
 `spark-submit is/satis_projeksiyon_yenile.py` (kuru deneme) → `... --execute`. Beş ES indeksini silip yeniden kurar
@@ -149,6 +150,7 @@ ve `satis_kararlari_v2`'yi doldurur; ham `satislar` konusu ve S3/Delta arşivi d
 | `z8_acks.csv/.txt` | `analiz/z8_acks_olcum.py` (`z8_acks_ilk_deneme_*.txt`: geçersiz ilk deneme) |
 | `z11_hata_deneyi.csv/.log` | `analiz/z11_hata_deneyi.py` (`z11_hata_deneyi_*_deneme_*.log`: düzeltme öncesi başarısız denemeler) |
 | `kafka-kalicilik-once-kit.txt`, `kafka-kalicilik-sonra-duzeltme.txt` | `analiz/kafka_kalicilik_testi.sh` (kit ayarı ↔ `KAFKA_LOG_DIRS` düzeltmesi) |
+| `ortam.png`, `spark-ui-1.png`, `spark-ui-2-sql.png`, `kibana-pano.png`, `kibana_pano_degerleri.txt` | `analiz/ekran_goruntusu.py`, `analiz/kibana_pano_kur.py` |
 | `docker-katman-bozulmasi.txt` | bozuk imaj belirtileri (oturum çıktısından) + depo yenilendikten sonra canlı kontrol |
 | `kirilma-bellek-oom.txt` | 1 GB sürücüyle `z7_delta_deney.py --kip yaz` (OOM) |
 | `z3_partition_2026-12-04_50475kayit.csv` | 4 Aralık'taki ilk Kafka bölüm ölçümü (karşılaştırma için) |
