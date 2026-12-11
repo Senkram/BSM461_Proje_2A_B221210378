@@ -1,0 +1,5 @@
+acks=all+idempotent    verim(istemci)= 587473 msg/s  @1000 msg/s: p50=  5.96 ms  p99=  6.97 ms  hata=0
+acks=all               verim(istemci)= 413867 msg/s  @1000 msg/s: p50=  5.91 ms  p99=  6.71 ms  hata=0
+acks=1                 verim(istemci)= 624725 msg/s  @1000 msg/s: p50=  5.89 ms  p99=  6.66 ms  hata=0
+acks=0                 verim(istemci)= 663258 msg/s  @1000 msg/s: p50=   5.3 ms  p99=  5.63 ms  hata=0
+→ 8 ölçüm satırı yazıldı: /kit/kanit/olcumler.csv

@@ -1,0 +1,11 @@
+kusur,ham_kayit_sayisi,karar,gerekce
+tekrar (birebir kopya),3927,atildi,olay_id yok; tum sutunlar ayni → dropDuplicates()
+magaza_id bos,687,karantina,kime ait oldugu bilinmez
+urun_id bos,668,karantina,urun bilinmez; fiyat/kategori bulunamaz
+adet bos,660,karantina,ciro ve stok hesaplanamaz
+tur bos,711,karantina,satis/iade/stok_girisi ayrimi yapilamaz
+birim_fiyat bos,672,duzeltildi,urun basina fiyat sabit → urun fiyatiyla dolduruldu
+siparis_id bos,705,tutuldu (isaretli),analizde kullanilmiyor
+olay_zamani bos,0,karantina,uretici bu alani kirletmiyor
+JSON ayristirilamadi,0,karantina,PERMISSIVE kip ile sayildi
+gecersiz deger,0,-,"adet<=0, fiyat<=0 ya da bilinmeyen tur"

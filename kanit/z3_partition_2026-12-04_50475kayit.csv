@@ -1,0 +1,4 @@
+olcum_zamani_utc,konu,partition,baslangic_ofseti,bitis_ofseti_haric,okunan_kayit,konu_yuzdesi,benzersiz_anahtar,anahtarsiz_kayit,toplam_kayit,partition_ortalamasi,ortalamaya_gore_yuzde,en_yuksek_en_dusuk_orani,toplam_benzersiz_anahtar,toplam_anahtarsiz_kayit
+2026-12-04T09:25:24.341345+00:00,satislar,0,0,15172,15172,30.06,1389,6,50475,16825.00,90.18,1.432,4049,30
+2026-12-04T09:25:24.341345+00:00,satislar,1,0,20786,20786,41.18,1318,12,50475,16825.00,123.54,1.432,4049,30
+2026-12-04T09:25:24.341345+00:00,satislar,2,0,14517,14517,28.76,1342,12,50475,16825.00,86.28,1.432,4049,30

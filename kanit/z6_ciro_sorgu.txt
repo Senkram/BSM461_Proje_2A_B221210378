@@ -1,0 +1,6 @@
+indeks belge sayıları: {'stok_guncel': 10000, 'ciro_saatlik_gecici': 38, 'stok_uyarilari': 2262}
+a_stok_nokta_GET         p50=  0.395 ms  p95=  0.722 ms  p99=    1.1 ms  max=   1.748 ms
+b_magaza_saatlik_ciro    p50=  0.978 ms  p95=  2.524 ms  p99=   3.29 ms  max=  10.068 ms
+c_zincir_ciro_toplami    p50=   1.11 ms  p95=  2.316 ms  p99=  3.344 ms  max=   5.998 ms
+d_son_uyarilar           p50=  1.832 ms  p95=  5.048 ms  p99=  8.542 ms  max=  28.663 ms
+→ 4 ölçüm satırı yazıldı: /kit/kanit/olcumler.csv

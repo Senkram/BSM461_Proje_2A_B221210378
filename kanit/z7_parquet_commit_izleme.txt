@@ -1,0 +1,25 @@
+# Z4/Z7: çıplak Parquet overwrite'ı KESİLMEDEN izlendi — okuyucunun S3'te gördüğü dosyalar (saatler UTC)
+# komutlar: araclar: python analiz/z7_s3_izle.py islenmis _z7/ciplak_parquet/ 90  ||  spark: spark-submit --driver-memory 2g --master local[4] analiz/z7_delta_deney.py --kip yaz --hedef parquet
+
+  [izle 14:49:13] t=  0.0s  veri_dosyasi=  0  _temporary= 19  _SUCCESS=False  delta_commit=0
+  [izle 14:49:30] t= 16.3s  veri_dosyasi=  0  _temporary=  0  _SUCCESS=False  delta_commit=0
+  [izle 14:49:31] t= 17.4s  veri_dosyasi=  0  _temporary=  4  _SUCCESS=False  delta_commit=0
+  [izle 14:49:31] t= 17.9s  veri_dosyasi=  0  _temporary=  5  _SUCCESS=False  delta_commit=0
+  [izle 14:49:32] t= 18.4s  veri_dosyasi=  0  _temporary=  6  _SUCCESS=False  delta_commit=0
+  [izle 14:49:33] t= 19.4s  veri_dosyasi=  0  _temporary=  9  _SUCCESS=False  delta_commit=0
+  [izle 14:49:33] t= 20.0s  veri_dosyasi=  0  _temporary= 11  _SUCCESS=False  delta_commit=0
+  [izle 14:49:34] t= 20.5s  veri_dosyasi=  0  _temporary= 14  _SUCCESS=False  delta_commit=0
+  [izle 14:49:34] t= 21.0s  veri_dosyasi=  0  _temporary= 16  _SUCCESS=False  delta_commit=0
+  [izle 14:49:35] t= 21.5s  veri_dosyasi=  0  _temporary= 19  _SUCCESS=False  delta_commit=0
+  [izle 14:49:35] t= 22.0s  veri_dosyasi=  0  _temporary= 22  _SUCCESS=False  delta_commit=0
+  [izle 14:49:36] t= 22.6s  veri_dosyasi=  0  _temporary= 25  _SUCCESS=False  delta_commit=0
+  [izle 14:49:36] t= 23.1s  veri_dosyasi=  0  _temporary= 29  _SUCCESS=False  delta_commit=0
+  [izle 14:49:37] t= 23.6s  veri_dosyasi=  0  _temporary= 31  _SUCCESS=False  delta_commit=0
+  [izle 14:49:37] t= 24.1s  veri_dosyasi=  0  _temporary= 34  _SUCCESS=False  delta_commit=0
+  [izle 14:49:38] t= 24.7s  veri_dosyasi=  0  _temporary= 38  _SUCCESS=False  delta_commit=0
+  [izle 14:49:38] t= 25.2s  veri_dosyasi=  4  _temporary= 36  _SUCCESS=False  delta_commit=0
+  [izle 14:49:39] t= 25.7s  veri_dosyasi= 17  _temporary= 23  _SUCCESS=False  delta_commit=0
+  [izle 14:49:39] t= 26.2s  veri_dosyasi= 31  _temporary=  9  _SUCCESS=False  delta_commit=0
+  [izle 14:49:40] t= 26.7s  veri_dosyasi= 40  _temporary=  0  _SUCCESS=True  delta_commit=0
+YAZMA BASLADI parquet s3a://islenmis/_z7/ciplak_parquet 14:49:22
+YAZMA BITTI parquet 14:49:40  (deney kesilmedi!)

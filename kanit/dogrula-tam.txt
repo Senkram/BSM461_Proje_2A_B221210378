@@ -1,0 +1,24 @@
+── Kapsayıcılar ─────────────────────────────────────────────
+NAME             IMAGE                                                  COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+bsm461-araclar   bsm461-araclar:2                                       "sleep infinity"         araclar         2 minutes ago    Up 25 seconds             
+bsm461-es        docker.elastic.co/elasticsearch/elasticsearch:8.15.3   "/bin/tini -- /usr/l…"   elasticsearch   2 minutes ago    Up 2 minutes (healthy)    0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp
+bsm461-kafka     apache/kafka-native:4.0.0                              "/etc/kafka/docker/r…"   kafka           36 seconds ago   Up 35 seconds (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+bsm461-kibana    docker.elastic.co/kibana/kibana:8.15.3                 "/bin/tini -- /usr/l…"   kibana          2 minutes ago    Up 2 minutes              0.0.0.0:5601->5601/tcp, [::]:5601->5601/tcp
+bsm461-s3        chrislusf/seaweedfs:4.48                               "/entrypoint.sh serv…"   s3              2 minutes ago    Up 2 minutes (healthy)    0.0.0.0:8333->8333/tcp, [::]:8333->8333/tcp
+bsm461-spark     apache/spark:3.5.3-scala2.12-java17-python3-ubuntu     "/opt/entrypoint.sh …"   spark           2 minutes ago    Up 25 seconds             0.0.0.0:4040->4040/tcp, [::]:4040->4040/tcp
+
+── Servis denemeleri ────────────────────────────────────────
+
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
+  ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
+  ✅  Elasticsearch (yalnızca --profile arama ile)   küme durumu: green
+  ➖  MongoDB (yalnızca --profile servis ile)        kapalı — açmak için: docker compose --profile servis up -d
+
+  🎉 Çekirdek kit çalışıyor.
+
+── Spark denemesi (ilk seferde kütüphaneler indirilir) ──────
+✅ Spark → S3 Parquet yazdı ve okudu (1000 satır)
+✅ Delta Lake: 2 sürüm · zaman yolculuğu (sürüm 0) 1000 satır
+✅ Spark → Kafka okudu ('kit-dogrulama' konusunda 1 mesaj)
+🎉 Spark tarafı çalışıyor.

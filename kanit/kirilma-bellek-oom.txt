@@ -1,0 +1,16 @@
+# Z11 kırılma: bellek — varsayılan spark.driver.memory=1g, local[*] (20 çekirdek) ile ~20 M satır yazma
+# komut: docker compose exec spark spark-submit analiz/z7_delta_deney.py --kip yaz --hedef parquet
+# çözüm (z7_atomik_deney.sh): --driver-memory 2g --master local[4]
+
+YAZMA BASLADI parquet s3a://islenmis/_z7/ciplak_parquet 14:46:49
+14:46:52 ERROR Executor: Exception in task 3.0 in stage 2.0 (TID 24)
+java.lang.OutOfMemoryError: Java heap space
+14:46:52 ERROR Executor: Exception in task 1.0 in stage 2.0 (TID 22)
+java.lang.OutOfMemoryError: Java heap space
+14:46:52 ERROR Executor: Exception in task 0.0 in stage 2.0 (TID 21)
+java.lang.OutOfMemoryError: Java heap space
+14:46:52 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 1.0 in stage 2.0 (TID 22),5,main]
+java.lang.OutOfMemoryError: Java heap space
+14:46:52 ERROR SparkUncaughtExceptionHandler: [Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker for task 0.0 in stage 2.0 (TID 21),5,main]
+java.lang.OutOfMemoryError: Java heap space
+14:46:52 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 3.0 in stage 2.0 (TID 24),5,main]

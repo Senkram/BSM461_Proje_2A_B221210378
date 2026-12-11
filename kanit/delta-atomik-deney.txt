@@ -1,0 +1,47 @@
+== 1) Deney tablolarını hazırla (sürüm 0: 1.993.352 satır) ==
+hazır: Parquet 1,993,352 satır · Delta 1,993,352 satır, 7 sürüm
+
+== 2) parquet: overwrite başlat; yeni dosyalar yazılmaya başlayınca +3 s sonra kill -9 ==
+YAZMA BASLADI parquet s3a://islenmis/_z7/ciplak_parquet 14:01:22
+  S3 izleme (okuyucunun gördüğü; saatler UTC):
+  [izle 14:01:11] t=  0.0s  veri_dosyasi= 14  _temporary=  0  _SUCCESS=True  delta_commit=0
+  [izle 14:01:33] t= 21.6s  veri_dosyasi=  0  _temporary=  0  _SUCCESS=False  delta_commit=0
+  [izle 14:01:35] t= 23.7s  veri_dosyasi=  0  _temporary=  4  _SUCCESS=False  delta_commit=0
+  [izle 14:01:36] t= 24.8s  veri_dosyasi=  0  _temporary=  7  _SUCCESS=False  delta_commit=0
+  [izle 14:01:37] t= 25.8s  veri_dosyasi=  0  _temporary= 11  _SUCCESS=False  delta_commit=0
+  [izle 14:01:38] t= 26.4s  veri_dosyasi=  0  _temporary= 13  _SUCCESS=False  delta_commit=0
+  [izle 14:01:38] t= 26.9s  veri_dosyasi=  0  _temporary= 15  _SUCCESS=False  delta_commit=0
+  [izle 14:01:39] t= 27.5s  veri_dosyasi=  0  _temporary= 19  _SUCCESS=False  delta_commit=0
+  >>> kill -9 spark-submit: 14:01:38 UTC
+
+== 2) delta: overwrite başlat; yeni dosyalar yazılmaya başlayınca +3 s sonra kill -9 ==
+YAZMA BASLADI delta s3a://tablolar/_z7/delta_tablo 14:02:04
+  S3 izleme (okuyucunun gördüğü; saatler UTC):
+  [izle 14:01:52] t=  0.0s  veri_dosyasi=150  _temporary=  0  _SUCCESS=False  delta_commit=7
+  [izle 14:02:22] t= 29.6s  veri_dosyasi=154  _temporary=  0  _SUCCESS=False  delta_commit=7
+  [izle 14:02:23] t= 30.7s  veri_dosyasi=156  _temporary=  0  _SUCCESS=False  delta_commit=7
+  [izle 14:02:24] t= 31.7s  veri_dosyasi=159  _temporary=  0  _SUCCESS=False  delta_commit=7
+  [izle 14:02:25] t= 32.8s  veri_dosyasi=163  _temporary=  0  _SUCCESS=False  delta_commit=7
+  [izle 14:02:25] t= 33.3s  veri_dosyasi=164  _temporary=  0  _SUCCESS=False  delta_commit=7
+  [izle 14:02:26] t= 33.8s  veri_dosyasi=166  _temporary=  0  _SUCCESS=False  delta_commit=7
+  >>> kill -9 spark-submit: 14:02:25 UTC
+
+== 3) Kontrol ==
+== Çıplak Parquet s3a://islenmis/_z7/ciplak_parquet ==
+  görünen veri dosyası: 0 · _temporary altında yarım iş dosyası: 19 · _SUCCESS var mı: False
+  okuma HATASI: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+== Delta s3a://tablolar/_z7/delta_tablo ==
++-------+-------------------+---------+------------------------------------------------------------------------+
+|version|timestamp          |operation|operationMetrics                                                        |
++-------+-------------------+---------+------------------------------------------------------------------------+
+|6      |2026-12-11 14:01:07|WRITE    |{numFiles -> 14, numOutputRows -> 1993352, numOutputBytes -> 35468550}  |
+|5      |2026-12-11 13:59:27|WRITE    |{numFiles -> 40, numOutputRows -> 19933520, numOutputBytes -> 381204829}|
+|4      |2026-12-11 13:58:03|WRITE    |{numFiles -> 14, numOutputRows -> 1993352, numOutputBytes -> 35468550}  |
+|3      |2026-12-11 13:56:37|WRITE    |{numFiles -> 40, numOutputRows -> 19933520, numOutputBytes -> 381204829}|
+|2      |2026-12-11 13:49:55|WRITE    |{numFiles -> 14, numOutputRows -> 1993352, numOutputBytes -> 35468550}  |
+|1      |2026-12-11 13:47:11|WRITE    |{numFiles -> 14, numOutputRows -> 1993352, numOutputBytes -> 35468550}  |
+|0      |2026-12-11 13:41:13|WRITE    |{numFiles -> 14, numOutputRows -> 1993352, numOutputBytes -> 35468550}  |
++-------+-------------------+---------+------------------------------------------------------------------------+
+
+  okuma: 1,993,352 satır · klasördeki parquet dosyası: 166 (yarım yazmadan kalan, commit edilmemiş dosyalar dahil; okuyucu _delta_log'a göre seçer)
+→ 5 ölçüm satırı yazıldı: /kit/kanit/olcumler.csv

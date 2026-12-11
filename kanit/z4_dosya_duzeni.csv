@@ -1,0 +1,4 @@
+duzen,dosya_sayisi,toplam_bayt,ortalama_dosya_bayt,listeleme_ort_s,sorgu_ort_s,sorgu_sureleri_s
+tarih basina 1 dosya (toplu_is.py),14,35456951,2532639,0.018,,
+kucuk dosyali (repartition 200),2800,50509737,18039,2.384,4.703,5.054|4.593|4.462
+birlestirilmis (repartition tarih),14,37081925,2648708,,0.283,0.283|0.282|0.286

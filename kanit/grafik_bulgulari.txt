@@ -1,0 +1,4 @@
+Şekil 1: elektronik kategorisi net cironun %33,1'ini tek başına üretiyor; iade oranları kategoriler arasında dar bir bantta (%4.38–%4.57), yani iade kategoriye göre değil satışla orantılı.
+Şekil 2: 500 üründen en çok satan tek ürün satılan adedin %24,7'ini, ilk 10 ürün %60,3'ini oluşturuyor (Zipf benzeri dağılım) — urun_id tek başına bölümleme anahtarı olursa sıcak nokta üretir (Z3).
+Şekil 3: Cumartesi günlük ortalama 172.918 satış olayıyla Pazartesi'nin (107.962) 1,60 katı; Pazar 1,50, Cuma 1,20 kat. Gün içinde en yoğun saat 19.00 (TR); mağazalar 9.00–22.59 arası satış yapıyor.
+Şekil 4: mağaza cirosu üç kademede toplanıyor (1× düzeyde 14 mağaza, 2× düzeyde 4 mağaza, 3× düzeyde 2 mağaza); en büyük iki mağaza (16, 5) en küçüklerin ~3,0 katı ciro yapıyor; kademe içinde m² ile ciro arasında belirgin ilişki yok (m² başına ciro 348.775–569.372 TL).

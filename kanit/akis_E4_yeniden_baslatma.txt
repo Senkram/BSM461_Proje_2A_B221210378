@@ -1,0 +1,24 @@
+[2026-12-11T14:25:37Z] kill -9 satis_akis.py (çökme benzetimi)
+[2026-12-11T14:26:08Z] satis_akis.py aynı checkpoint ile yeniden başlatılıyor
+[2026-12-11T14:26:25Z] akış yeniden başladı
+  etiket                             E4-yeniden-baslatma
+  bas_utc                            2026-12-11T14:23:57Z
+  bit_utc                            2026-12-11T14:29:38Z
+  sure_dk                            5.7
+  uretici_gonderilen_tekrarsiz       60000
+  ham_mesaj                          60099
+  benzersiz_olay                     60000
+  kasitli_tekrar_mesaji              99
+  gecersiz_olay                      120
+  gecerli_olay                       59880
+  en_buyuk_gecikme_s                 598.8
+  sayima_girmeyen                    0
+  kayip_orani_yuzde                  0.0
+  sayima_girmeyen_gecikme_min_s      
+  sayima_girmeyen_gecikme_medyan_s   
+  karar_mesaji                       59880
+  birden_fazla_karari_olan_olay      0
+  uyari_sayisi                       507
+  uyari_gecikme_max_ms               61143.0
+  reddedilen_satis                   8889
+  not                                200 olay/s; 100. s'de akis kill -9, 30 s kapali, ayni checkpoint ile yeniden baslatma

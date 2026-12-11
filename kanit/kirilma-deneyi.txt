@@ -1,0 +1,65 @@
+# Z11 ek gerçek kırılma deneyi — Kafka kesintisi
+# komut: bash analiz/akis_deneyi.sh kafka-kesinti   (satis_akis.py --cikti es çalışırken)
+# kurulum: Kafka tek düğüm RF=1 (apache/kafka-native:4.0.0), üretici acks=all + idempotent, 200 olay/s, 240 s
+
+[2026-12-11T14:39:08Z] docker compose stop kafka
+ Container bsm461-kafka  Stopping
+ Container bsm461-kafka  Stopped
+[2026-12-11T14:40:09Z] docker compose start kafka
+ Container bsm461-kafka  Starting
+ Container bsm461-kafka  Started
+--- üretici çıktısı (son satırlar) ---
+  20.000 olay gönderildi
+  22.000 olay gönderildi
+  24.000 olay gönderildi
+  26.000 olay gönderildi
+  28.000 olay gönderildi
+  30.000 olay gönderildi
+  32.000 olay gönderildi
+  34.000 olay gönderildi
+  36.000 olay gönderildi
+  38.000 olay gönderildi
+  40.000 olay gönderildi
+  42.000 olay gönderildi
+  44.000 olay gönderildi
+  46.000 olay gönderildi
+✓ toplam 48.000 olay
+--- akış işi günlüğünde kesinti sırasındaki uyarı/hatalar ---
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+14:40:11 WARN KafkaOffsetReaderAdmin: Error in attempt 2 getting Kafka offsets: 
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+14:40:11 WARN KafkaOffsetReaderAdmin: Error in attempt 2 getting Kafka offsets: 
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+14:40:11 WARN KafkaOffsetReaderAdmin: Error in attempt 2 getting Kafka offsets: 
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+14:40:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 74042 milliseconds
+14:40:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 74127 milliseconds
+14:40:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 76835 milliseconds
+14:40:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 77827 milliseconds
+14:41:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12349 milliseconds
+NAME           IMAGE                       COMMAND                  SERVICE   CREATED             STATUS                   PORTS
+bsm461-kafka   apache/kafka-native:4.0.0   "/etc/kafka/docker/r…"   kafka     About an hour ago   Up 2 minutes (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+  etiket                             E6-kafka-kesinti
+  bas_utc                            2026-12-11T14:38:08Z
+  bit_utc                            2026-12-11T14:43:08Z
+  sure_dk                            5.0
+  uretici_gonderilen_tekrarsiz       48000
+  ham_mesaj                          48081
+  benzersiz_olay                     48000
+  kasitli_tekrar_mesaji              81
+  gecersiz_olay                      88
+  gecerli_olay                       47912
+  en_buyuk_gecikme_s                 598.8
+  sayima_girmeyen                    0
+  kayip_orani_yuzde                  0.0
+  sayima_girmeyen_gecikme_min_s      
+  sayima_girmeyen_gecikme_medyan_s   
+  karar_mesaji                       47912
+  birden_fazla_karari_olan_olay      0
+  uyari_sayisi                       64
+  uyari_gecikme_max_ms               78677.0
+  reddedilen_satis                   6246
+  not                                200 olay/s; 60. s'de Kafka 60 s durduruldu

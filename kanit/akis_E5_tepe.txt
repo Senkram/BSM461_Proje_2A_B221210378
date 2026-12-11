@@ -1,0 +1,42 @@
+  etiket                             E5-tepe-400
+  bas_utc                            2026-12-11T14:30:10Z
+  bit_utc                            2026-12-11T14:33:40Z
+  sure_dk                            3.5
+  uretici_gonderilen_tekrarsiz       72000
+  ham_mesaj                          72116
+  benzersiz_olay                     72000
+  kasitli_tekrar_mesaji              116
+  gecersiz_olay                      139
+  gecerli_olay                       71861
+  en_buyuk_gecikme_s                 598.8
+  sayima_girmeyen                    0
+  kayip_orani_yuzde                  0.0
+  sayima_girmeyen_gecikme_min_s      
+  sayima_girmeyen_gecikme_medyan_s   
+  karar_mesaji                       71861
+  birden_fazla_karari_olan_olay      0
+  uyari_sayisi                       314
+  uyari_gecikme_max_ms               14198.0
+  reddedilen_satis                   11516
+  not                                400 olay/s, 3 dk (kart tepesi 400; 800 = 2x tepe)
+  etiket                             E5-tepe-800
+  bas_utc                            2026-12-11T14:34:02Z
+  bit_utc                            2026-12-11T14:37:33Z
+  sure_dk                            3.5
+  uretici_gonderilen_tekrarsiz       144000
+  ham_mesaj                          144253
+  benzersiz_olay                     144000
+  kasitli_tekrar_mesaji              253
+  gecersiz_olay                      258
+  gecerli_olay                       143742
+  en_buyuk_gecikme_s                 598.8
+  sayima_girmeyen                    0
+  kayip_orani_yuzde                  0.0
+  sayima_girmeyen_gecikme_min_s      
+  sayima_girmeyen_gecikme_medyan_s   
+  karar_mesaji                       143742
+  birden_fazla_karari_olan_olay      0
+  uyari_sayisi                       796
+  uyari_gecikme_max_ms               13891.0
+  reddedilen_satis                   20856
+  not                                800 olay/s, 3 dk (kart tepesi 400; 800 = 2x tepe)

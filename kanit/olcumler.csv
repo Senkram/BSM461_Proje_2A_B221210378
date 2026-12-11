@@ -1,0 +1,108 @@
+id,bilesen,ne_olculdu,deger,birim,kac_kez,nasil,kaynak_dosya,tarih_saat_utc
+Z10-ham-satir,Z10,toplu ham satir sayisi,2000001,satir,1,count(),is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z10-tekrar,Z10,birebir kopya (tekrar) satir,3927,satir,1,ham - dropDuplicates(),is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z10-tekrar-oran,Z10,tekrar orani,0.1963,%,1,tekrar/ham,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z10-siparis-cakisma,Z10,tekillestirme sonrasi ayni siparis_id'li grup,0,grup,1,groupBy(siparis_id) count>1,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z10-karantina,Z10,karantinaya alinan satir,2722,satir,1,s3a://islenmis/satis_karantina/,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z10-fiyat-duzeltilen,Z10,birim_fiyat'i duzeltilen satir,671,satir,1,urun basina sabit fiyat ile coalesce,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z10-siparis-bos,Z10,siparis_id bos tutulan satir,704,satir,1,,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z10-fiyat-sabit,Z10,bir urunde gorulen en fazla farkli fiyat,1,adet,1,countDistinct(birim_fiyat) by urun_id,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z2-okuma-json-semali,Z2,"ham JSON okuma+count (sema elle, cache)",6.25,s,1,spark.read.schema().json(),is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z5-temiz-satir,Z5,temiz (Parquet) satir,1993352,satir,1,count(),is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z5-parquet-yazma,Z5,Parquet yazma suresi (tarih bolumlu),7.82,s,1,,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z5-soru1-sure,Z5,"soru 1 sorgu suresi (ilk calistirma, collect)",0.83,s,1,,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z5-join-broadcast-ort,Z5,join sorgusu ortalama sure - broadcast hash join,0.032,s,3,1 isinma + tekrar; sureler=0.031|0.029|0.037,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z5-join-sortmerge-ort,Z5,join sorgusu ortalama sure - sort-merge join,0.33,s,3,autoBroadcastJoinThreshold=-1; sureler=0.318|0.402|0.270,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z5-join-broadcast-exchange,Z5,fiziksel plandaki shuffle Exchange sayisi - broadcast,1,adet,1,explain formatted,kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z5-join-sortmerge-exchange,Z5,fiziksel plandaki shuffle Exchange sayisi - sort-merge,2,adet,1,explain formatted,kanit/explain-2.txt,2026-12-11T13:34:19+00:00
+Z7-delta-v0-satir,Z7,Delta surum 0 satir (son gun haric),1873253,satir,1,versionAsOf=0,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z7-delta-son-satir,Z7,Delta son surum satir (+ son gun),1993352,satir,1,,is/toplu_is.py → kanit/toplu_is.txt,2026-12-11T13:34:19+00:00
+Z2-json-bayt,Z2,ham JSON toplam boyut (2.000.001 satir),307534234,bayt,1,Hadoop FS listFiles,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-parquet-snappy-bayt,Z2,temiz Parquet (snappy) toplam boyut,35456951,bayt,1,Hadoop FS listFiles,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-parquet-json-orani,Z2,Parquet(snappy)/JSON boyut orani,0.1153,oran,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-sorgu-json-ort,Z2,magaza cirosu sorgusu - JSON (sema elle),0.86,s,3,1 isinma; 0.910|0.853|0.819,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-sorgu-parquet-ort,Z2,magaza cirosu sorgusu - Parquet,0.216,s,3,1 isinma; 0.216|0.224|0.209,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-snappy-bayt,Z2,Parquet snappy toplam boyut,35450709,bayt,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-snappy-yazma,Z2,Parquet snappy yazma suresi,4.69,s,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-snappy-okuma-ort,Z2,Parquet snappy magaza cirosu sorgusu,0.179,s,3,1 isinma; 0.165|0.174|0.197,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-zstd-bayt,Z2,Parquet zstd toplam boyut,26472457,bayt,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-zstd-yazma,Z2,Parquet zstd yazma suresi,2.7,s,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-zstd-okuma-ort,Z2,Parquet zstd magaza cirosu sorgusu,0.174,s,3,1 isinma; 0.173|0.179|0.170,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-gzip-bayt,Z2,Parquet gzip toplam boyut,25793114,bayt,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-gzip-yazma,Z2,Parquet gzip yazma suresi,3.53,s,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-gzip-okuma-ort,Z2,Parquet gzip magaza cirosu sorgusu,0.192,s,3,1 isinma; 0.205|0.198|0.171,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-none-bayt,Z2,Parquet none toplam boyut,62907621,bayt,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-none-yazma,Z2,Parquet none yazma suresi,2.57,s,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z2-codec-none-okuma-ort,Z2,Parquet none magaza cirosu sorgusu,0.194,s,3,1 isinma; 0.209|0.183|0.191,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z1-saklama-parquet-1x,Z1,1x 1095 gun saklama - Parquet snappy ile (JSON 3.44 TiB x oran),0.3971,TiB,1,oran=0.1153; iyimser (olay_id yok),analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z1-saklama-zstd-1x,Z1,1x 1095 gun saklama - Parquet zstd ile,0.2966,TiB,1,oran=0.0861,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z1-saklama-parquet-10x,Z1,10x 1095 gun saklama - Parquet snappy ile (JSON 34.45 TiB x oran),3.9713,TiB,1,oran=0.1153; iyimser (olay_id yok),analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z1-saklama-zstd-10x,Z1,10x 1095 gun saklama - Parquet zstd ile,2.9657,TiB,1,oran=0.0861,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z1-saklama-parquet-100x,Z1,100x 1095 gun saklama - Parquet snappy ile (JSON 344.45 TiB x oran),39.7134,TiB,1,oran=0.1153; iyimser (olay_id yok),analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z1-saklama-zstd-100x,Z1,100x 1095 gun saklama - Parquet zstd ile,29.6573,TiB,1,oran=0.0861,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-duzen-dosya,Z4,islenmis/satis dosya sayisi (tarih=/ basina 1),14,dosya,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-duzen-ort-bayt,Z4,islenmis/satis ortalama dosya boyutu,2532639,bayt,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-kucuk-dosya,Z4,kucuk dosyali duzen dosya sayisi,2800,dosya,1,repartition(200),analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-kucuk-ort-bayt,Z4,kucuk dosyali duzen ortalama dosya,18039,bayt,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-liste-kucuk-ort,Z4,S3 listeleme suresi - kucuk dosyali,2.384,s,3,listFiles recursive; 2.481|2.335|2.336,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-liste-iyi-ort,Z4,S3 listeleme suresi - tarih basina 1 dosya,0.018,s,3,listFiles recursive; 0.017|0.018|0.018,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-sorgu-kucuk-ort,Z4,magaza cirosu sorgusu - kucuk dosyali (once),4.703,s,3,okuma+listeleme dahil; 5.054|4.593|4.462,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-sorgu-birlesik-ort,Z4,magaza cirosu sorgusu - birlestirilmis (sonra),0.283,s,3,okuma+listeleme dahil; 0.283|0.282|0.286,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-birlesik-dosya,Z4,birlestirme sonrasi dosya sayisi,14,dosya,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z4-birlestirme-sure,Z4,birlestirme (compaction) suresi,5.67,s,1,,analiz/z2_z4_depolama_olcum.py → kanit/z2_z4_depolama.txt,2026-12-11T13:38:41+00:00
+Z3-toplu-urun-id-enbuyuk-pay,Z3,urun_id: en buyuk anahtarin payi,24.666,%,1,groupBy count,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-urun-id-dengesizlik,Z3,urun_id: en dolu bolum / ortalama (8 bolum),3.164,oran,1,repartition(8) + spark_partition_id,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-urun-id-sure,Z3,urun_id: repartition+sortWithinPartitions suresi,1.194,s,3,noop yazma; AQE kapali,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-magaza-id-enbuyuk-pay,Z3,magaza_id: en buyuk anahtarin payi,10.746,%,1,groupBy count,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-magaza-id-dengesizlik,Z3,magaza_id: en dolu bolum / ortalama (8 bolum),2.002,oran,1,repartition(8) + spark_partition_id,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-magaza-id-sure,Z3,magaza_id: repartition+sortWithinPartitions suresi,0.889,s,3,noop yazma; AQE kapali,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-tarih-enbuyuk-pay,Z3,tarih: en buyuk anahtarin payi,9.637,%,1,groupBy count,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-tarih-dengesizlik,Z3,tarih: en dolu bolum / ortalama (8 bolum),2.41,oran,1,repartition(8) + spark_partition_id,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-tarih-sure,Z3,tarih: repartition+sortWithinPartitions suresi,1.133,s,3,noop yazma; AQE kapali,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-magaza-urun-enbuyuk-pay,Z3,magaza_id:urun_id: en buyuk anahtarin payi,2.652,%,1,groupBy count,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-magaza-urun-dengesizlik,Z3,magaza_id:urun_id: en dolu bolum / ortalama (8 bolum),1.396,oran,1,repartition(8) + spark_partition_id,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-magaza-urun-sure,Z3,magaza_id:urun_id: repartition+sortWithinPartitions suresi,0.728,s,3,noop yazma; AQE kapali,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-urun-tuzlu-enbuyuk-pay,Z3,urun_id + tuz(0..7): en buyuk anahtarin payi,3.096,%,1,groupBy count,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-urun-tuzlu-dengesizlik,Z3,urun_id + tuz(0..7): en dolu bolum / ortalama (8 bolum),1.157,oran,1,repartition(8) + spark_partition_id,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-toplu-urun-tuzlu-sure,Z3,urun_id + tuz(0..7): repartition+sortWithinPartitions suresi,0.794,s,3,noop yazma; AQE kapali,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-idempotent-ciro-fark,Z3,tekrarlar tekillestirilmezse fazla sayilan net ciro,10804548.62,TL,1,ham (kritik alanlari dolu) - dropDuplicates,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-idempotent-ciro-fark-yuzde,Z3,fazla sayilan net ciro orani,0.1979,%,1,,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z3-idempotent-adet-fark,Z3,tekrarlar tekillestirilmezse fazla dusulen stok (satilan adet),10596,adet,1,,analiz/z3_toplu_sicak_nokta.py → kanit/z3_toplu_sicak_nokta.txt,2026-12-11T13:39:53+00:00
+Z7-atomik-parquet-satir,Z7,yarida kesilen overwrite sonrasi ciplak Parquet satir (-1 = okunamadi),-1,satir,1,once 1.993.352,analiz/z7_delta_deney.py → kanit/delta-atomik-deney.txt,2026-12-11T14:02:56+00:00
+Z7-atomik-parquet-dosya,Z7,yarida kesme sonrasi ciplak Parquet gorunen veri dosyasi,0,dosya,1,,analiz/z7_delta_deney.py → kanit/delta-atomik-deney.txt,2026-12-11T14:02:56+00:00
+Z7-atomik-delta-satir,Z7,yarida kesilen overwrite sonrasi Delta satir,1993352,satir,1,once 1.993.352,analiz/z7_delta_deney.py → kanit/delta-atomik-deney.txt,2026-12-11T14:02:56+00:00
+Z7-atomik-delta-surum,Z7,yarida kesme sonrasi Delta surum sayisi,7,surum,1,,analiz/z7_delta_deney.py → kanit/delta-atomik-deney.txt,2026-12-11T14:02:56+00:00
+Z7-atomik-delta-yetim-dosya,Z7,Delta klasorundeki parquet dosyasi (commit edilmemisler dahil),166,dosya,1,VACUUM ile temizlenir,analiz/z7_delta_deney.py → kanit/delta-atomik-deney.txt,2026-12-11T14:02:56+00:00
+Z8-E1-kart-kayip,Z8,E1-kart: sayima girmeyen olay orani (watermark),0.0,%,1,0/71861 gecerli benzersiz olay,analiz/z8_akis_olcum.py --etiket E1-kart → kanit/akis_deneyleri.csv,2026-12-11T14:11:46+00:00
+Z8-E1-kart-uyari-p99,Z8,E1-kart: uyari gecikmesi p99,13954.0,ms,1905,"stok_uyarilari, p50=8024.0 p95=12951.0 max=14957.0",analiz/z8_akis_olcum.py --etiket E1-kart → kanit/akis_deneyleri.csv,2026-12-11T14:11:46+00:00
+Z8-E1-kart-karar-tekrari,Z8,E1-kart: birden fazla karari olan olay,0,olay,1,satis_kararlari_v2 olay_id sayimi,analiz/z8_akis_olcum.py --etiket E1-kart → kanit/akis_deneyleri.csv,2026-12-11T14:11:46+00:00
+Z6-a_stok_nokta_GET-p99,Z6,ES a_stok_nokta_GET p99 gecikme,1.1,ms,1000,100 isinma; p50=0.395 p95=0.722 max=1.748,analiz/z6_ciro_sorgu_olcum.py → kanit/z6_ciro_sorgu.csv,2026-12-11T14:12:45+00:00
+Z6-b_magaza_saatlik_ciro-p99,Z6,ES b_magaza_saatlik_ciro p99 gecikme,3.29,ms,1000,100 isinma; p50=0.978 p95=2.524 max=10.068,analiz/z6_ciro_sorgu_olcum.py → kanit/z6_ciro_sorgu.csv,2026-12-11T14:12:45+00:00
+Z6-c_zincir_ciro_toplami-p99,Z6,ES c_zincir_ciro_toplami p99 gecikme,3.344,ms,1000,100 isinma; p50=1.11 p95=2.316 max=5.998,analiz/z6_ciro_sorgu_olcum.py → kanit/z6_ciro_sorgu.csv,2026-12-11T14:12:45+00:00
+Z6-d_son_uyarilar-p99,Z6,ES d_son_uyarilar p99 gecikme,8.542,ms,1000,100 isinma; p50=1.832 p95=5.048 max=28.663,analiz/z6_ciro_sorgu_olcum.py → kanit/z6_ciro_sorgu.csv,2026-12-11T14:12:45+00:00
+Z8-E2-gec0.3-kayip,Z8,E2-gec0.3: sayima girmeyen olay orani (watermark),0.0,%,1,0/71896 gecerli benzersiz olay,analiz/z8_akis_olcum.py --etiket E2-gec0.3 → kanit/akis_deneyleri.csv,2026-12-11T14:17:34+00:00
+Z8-E2-gec0.3-uyari-p99,Z8,E2-gec0.3: uyari gecikmesi p99,13985.0,ms,1090,"stok_uyarilari, p50=7916.0 p95=12581.0 max=14148.0",analiz/z8_akis_olcum.py --etiket E2-gec0.3 → kanit/akis_deneyleri.csv,2026-12-11T14:17:34+00:00
+Z8-E2-gec0.3-karar-tekrari,Z8,E2-gec0.3: birden fazla karari olan olay,0,olay,1,satis_kararlari_v2 olay_id sayimi,analiz/z8_akis_olcum.py --etiket E2-gec0.3 → kanit/akis_deneyleri.csv,2026-12-11T14:17:34+00:00
+Z8-E3-gec0.3-30dk-kayip,Z8,E3-gec0.3-30dk: sayima girmeyen olay orani (watermark),18.9468,%,1,13622/71896 gecerli benzersiz olay,analiz/z8_akis_olcum.py --etiket E3-gec0.3-30dk → kanit/akis_deneyleri.csv,2026-12-11T14:23:52+00:00
+Z8-E3-gec0.3-30dk-uyari-p99,Z8,E3-gec0.3-30dk: uyari gecikmesi p99,14459.0,ms,464,"stok_uyarilari, p50=7992.0 p95=13087.0 max=15056.0",analiz/z8_akis_olcum.py --etiket E3-gec0.3-30dk → kanit/akis_deneyleri.csv,2026-12-11T14:23:52+00:00
+Z8-E3-gec0.3-30dk-karar-tekrari,Z8,E3-gec0.3-30dk: birden fazla karari olan olay,0,olay,1,satis_kararlari_v2 olay_id sayimi,analiz/z8_akis_olcum.py --etiket E3-gec0.3-30dk → kanit/akis_deneyleri.csv,2026-12-11T14:23:52+00:00
+Z8-E4-yeniden-baslatma-kayip,Z8,E4-yeniden-baslatma: sayima girmeyen olay orani (watermark),0.0,%,1,0/59880 gecerli benzersiz olay,analiz/z8_akis_olcum.py --etiket E4-yeniden-baslatma → kanit/akis_deneyleri.csv,2026-12-11T14:29:57+00:00
+Z8-E4-yeniden-baslatma-uyari-p99,Z8,E4-yeniden-baslatma: uyari gecikmesi p99,60071.0,ms,507,"stok_uyarilari, p50=8824.0 p95=48786.0 max=61143.0",analiz/z8_akis_olcum.py --etiket E4-yeniden-baslatma → kanit/akis_deneyleri.csv,2026-12-11T14:29:57+00:00
+Z8-E4-yeniden-baslatma-karar-tekrari,Z8,E4-yeniden-baslatma: birden fazla karari olan olay,0,olay,1,satis_kararlari_v2 olay_id sayimi,analiz/z8_akis_olcum.py --etiket E4-yeniden-baslatma → kanit/akis_deneyleri.csv,2026-12-11T14:29:57+00:00
+Z8-E5-tepe-400-kayip,Z8,E5-tepe-400: sayima girmeyen olay orani (watermark),0.0,%,1,0/71861 gecerli benzersiz olay,analiz/z8_akis_olcum.py --etiket E5-tepe-400 → kanit/akis_deneyleri.csv,2026-12-11T14:34:01+00:00
+Z8-E5-tepe-400-uyari-p99,Z8,E5-tepe-400: uyari gecikmesi p99,13964.0,ms,314,"stok_uyarilari, p50=8310.0 p95=13142.0 max=14198.0",analiz/z8_akis_olcum.py --etiket E5-tepe-400 → kanit/akis_deneyleri.csv,2026-12-11T14:34:01+00:00
+Z8-E5-tepe-400-karar-tekrari,Z8,E5-tepe-400: birden fazla karari olan olay,0,olay,1,satis_kararlari_v2 olay_id sayimi,analiz/z8_akis_olcum.py --etiket E5-tepe-400 → kanit/akis_deneyleri.csv,2026-12-11T14:34:01+00:00
+Z8-E5-tepe-800-kayip,Z8,E5-tepe-800: sayima girmeyen olay orani (watermark),0.0,%,1,0/143742 gecerli benzersiz olay,analiz/z8_akis_olcum.py --etiket E5-tepe-800 → kanit/akis_deneyleri.csv,2026-12-11T14:37:57+00:00
+Z8-E5-tepe-800-uyari-p99,Z8,E5-tepe-800: uyari gecikmesi p99,13503.0,ms,796,"stok_uyarilari, p50=8328.0 p95=13122.0 max=13891.0",analiz/z8_akis_olcum.py --etiket E5-tepe-800 → kanit/akis_deneyleri.csv,2026-12-11T14:37:57+00:00
+Z8-E5-tepe-800-karar-tekrari,Z8,E5-tepe-800: birden fazla karari olan olay,0,olay,1,satis_kararlari_v2 olay_id sayimi,analiz/z8_akis_olcum.py --etiket E5-tepe-800 → kanit/akis_deneyleri.csv,2026-12-11T14:37:57+00:00
+Z8-E6-kafka-kesinti-kayip,Z8,E6-kafka-kesinti: sayima girmeyen olay orani (watermark),0.0,%,1,0/47912 gecerli benzersiz olay,analiz/z8_akis_olcum.py --etiket E6-kafka-kesinti → kanit/akis_deneyleri.csv,2026-12-11T14:43:30+00:00
+Z8-E6-kafka-kesinti-uyari-p99,Z8,E6-kafka-kesinti: uyari gecikmesi p99,78046.0,ms,64,"stok_uyarilari, p50=10370.0 p95=75164.0 max=78677.0",analiz/z8_akis_olcum.py --etiket E6-kafka-kesinti → kanit/akis_deneyleri.csv,2026-12-11T14:43:30+00:00
+Z8-E6-kafka-kesinti-karar-tekrari,Z8,E6-kafka-kesinti: birden fazla karari olan olay,0,olay,1,satis_kararlari_v2 olay_id sayimi,analiz/z8_akis_olcum.py --etiket E6-kafka-kesinti → kanit/akis_deneyleri.csv,2026-12-11T14:43:30+00:00
+Z8-acksall-idempotent-verim,Z8,uretici acks=all+idempotent verim (Python istemci sinirli),587473,mesaj/s,3,"50000 mesaj, linger 20 ms, lz4; 558442|639260|564718",analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00
+Z8-acksall-idempotent-p99,Z8,uretici acks=all+idempotent teslim gecikmesi p99 @1000 msg/s,6.97,ms,3,linger 5 ms; p50=5.96; 6.88|6.87|7.15,analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00
+Z8-acksall-verim,Z8,uretici acks=all verim (Python istemci sinirli),413867,mesaj/s,3,"50000 mesaj, linger 20 ms, lz4; 48535|621267|571797",analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00
+Z8-acksall-p99,Z8,uretici acks=all teslim gecikmesi p99 @1000 msg/s,6.71,ms,3,linger 5 ms; p50=5.91; 6.55|6.77|6.82,analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00
+Z8-acks1-verim,Z8,uretici acks=1 verim (Python istemci sinirli),624725,mesaj/s,3,"50000 mesaj, linger 20 ms, lz4; 637018|606776|630381",analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00
+Z8-acks1-p99,Z8,uretici acks=1 teslim gecikmesi p99 @1000 msg/s,6.66,ms,3,linger 5 ms; p50=5.89; 6.65|6.71|6.62,analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00
+Z8-acks0-verim,Z8,uretici acks=0 verim (Python istemci sinirli),663258,mesaj/s,3,"50000 mesaj, linger 20 ms, lz4; 644550|646232|698992",analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00
+Z8-acks0-p99,Z8,uretici acks=0 teslim gecikmesi p99 @1000 msg/s,5.63,ms,3,linger 5 ms; p50=5.3; 5.58|5.72|5.59,analiz/z8_acks_olcum.py,2026-12-11T14:45:20+00:00

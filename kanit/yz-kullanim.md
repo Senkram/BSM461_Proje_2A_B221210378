@@ -1,0 +1,38 @@
+# YZ Kullanım Günlüğü (rapor Z12 için)
+
+> Bu dosya, projede yapay zekâ araçlarının **nerede, ne kadar** kullanıldığını ve çıktıları **kimin doğruladığını**
+> kayda geçirir. `[DOLDURULACAK]` alanları grup üyeleri tarafından doldurulmalıdır; YZ kendi adına doğrulama beyan edemez.
+
+## 1. Kullanılan araçlar
+
+| Araç | Model | Ne için |
+|---|---|---|
+| Claude Code (VS Code eklentisi) | Claude Opus 5.5 (`claude-opus-5-5`) | 11 Aralık 2026 oturumu: ortam kurulumu ve hata ayıklama, toplu hat ve ölçüm betiklerinin yazılması, deneylerin çalıştırılması, README ve rapor girdi paketi |
+| Claude (sohbet) | [DOLDURULACAK] | Görev planı (`BSM461_Claude_Code_Gorev_Plani.md`), rapor/sunum metni [DOLDURULACAK] |
+| [DOLDURULACAK] | | 11 Aralık öncesi kod (`is/satis_akis.py`, `is/satis_projeksiyon_yenile.py`, `araclar/stok.py`, `analiz/z1/z3/z6/z11` ilk sürümleri) YZ ile mi yazıldı? |
+
+## 2. 11 Aralık 2026 Claude Code oturumu — adım adım
+
+| # | Adım | YZ'nin yaptığı | Çıktı | Doğrulayan üye |
+|---|---|---|---|---|
+| 1 | Ortam (Faz A) | Docker Desktop çökmesi sonrası bozuk imaj katmanlarını teşhis etti (kafka `libjvm.so` 20 MiB'ta kesik); yerel `docker-compose.override.yml` ile `apache/kafka-native:4.0.0` ve seaweedfs `linux/386` kullandı; `dogrula.sh --tam` çalıştırdı | `kanit/dogrula-tam.txt`, `kanit/bilesen_surumleri.txt` | [DOLDURULACAK] |
+| 2 | Z11 betiği | Çalıştırdı; iki hata buldu ve düzeltti: `lastProgress` yarışı → `recentProgress`; sabit `z11_` indeks adları → `run_id`'li | `kanit/z11_hata_deneyi.csv` (PASS) + 2 başarısız deneme günlüğü | [DOLDURULACAK] |
+| 3 | Toplu hat (Z5/Z10) | `is/toplu_is.py`'yi Şablon 2 için baştan yazdı (şema, kirli veri kararı, Parquet, Delta 2 sürüm, join, 2 soru, explain, join stratejisi ölçümü) | `kanit/toplu_is.txt`, `explain-1/2.txt`, `toplu_*.csv` | [DOLDURULACAK] |
+| 4 | Z2/Z4 | `analiz/z2_z4_depolama_olcum.py` yazdı ve çalıştırdı | `kanit/z2_z4_depolama.txt`, `z2_codec.csv`, `z4_dosya_duzeni.csv` | [DOLDURULACAK] |
+| 5 | Z3 toplu | `analiz/z3_toplu_sicak_nokta.py` yazdı ve çalıştırdı | `kanit/z3_toplu_sicak_nokta.*` | [DOLDURULACAK] |
+| 6 | Z7 | `analiz/z7_delta_deney.py`, `z7_atomik_deney.sh`, `z7_s3_izle.py` yazdı; deneyi 5 kez ayarlayarak tekrarladı (OOM, şema uyuşmazlığı, zamanlama) — son geçerli çalıştırma kanıtta | `kanit/delta-surumler.txt`, `delta-atomik-deney.txt`, `delta-sema-zorlama.txt` | [DOLDURULACAK] |
+| 7 | Z8/Z11 akış deneyleri | `analiz/z8_akis_olcum.py`, `analiz/akis_deneyi.sh`, `analiz/z8_acks_olcum.py` yazdı; E1–E6 deneylerini çalıştırdı | `kanit/akis_deneyleri.csv`, `akis_E*.txt`, `kirilma-deneyi.txt`, `z8_acks.csv` | [DOLDURULACAK] |
+| 8 | Z6 | `analiz/z6_ciro_sorgu_olcum.py` yazdı ve çalıştırdı | `kanit/z6_ciro_sorgu.csv` | [DOLDURULACAK] |
+| 9 | Z10 grafikler | `analiz/grafikler.py` yazdı; bulgu cümleleri CSV'den hesaplanıyor | `kanit/grafik*.png`, `grafik_bulgulari.txt` | [DOLDURULACAK] |
+| 10 | README + rapor girdileri | Proje README'sini yazdı; `kanit/RAPOR_GIRDILERI.md` | — | [DOLDURULACAK] |
+
+## 3. YZ'nin yapmadığı / insanın yapması gereken
+
+- Ekran görüntüleri (`ortam.png`, `spark-ui-1.png`, Kibana pano görüntüsü) — **elle**.
+- Rapor ve sunumdaki gerekçelerin savunulması; sayıların `kanit/` dosyalarıyla çapraz kontrolü.
+- Bu dosyadaki `[DOLDURULACAK]` alanları ve katkı beyanı.
+
+## 4. Kural
+
+Rapordaki her sayı bir komut çıktısından gelir ve `kanit/` altında dosya olarak bulunur (`kanit/olcumler.csv` + ayrıntı
+dosyaları). YZ hiçbir sayıyı elle yazmadı; ölçülemeyen kalemler `RAPOR_GIRDILERI.md` içinde "ölçülmedi" olarak belirtildi.

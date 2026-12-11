@@ -1,0 +1,35 @@
+== s3a://tablolar/satis — DESCRIBE HISTORY ==
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|version|timestamp          |operation|operationParameters                          |operationMetrics                                                      |
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|1      |2026-12-11 13:34:08|WRITE    |{mode -> Append, partitionBy -> ["tarih"]}   |{numFiles -> 1, numOutputRows -> 120099, numOutputBytes -> 2159010}   |
+|0      |2026-12-11 13:34:07|WRITE    |{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 13, numOutputRows -> 1873253, numOutputBytes -> 33277987}|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+
+versionAsOf=0: 1,873,253 satır · en son tarih 2026-12-09
+versionAsOf=1: 1,993,352 satır · en son tarih 2026-12-10
+son sürüm: 1,993,352 satır
+
+== s3a://tablolar/akis/satis/kafka_ham (akış ham arşivi) — 194 sürüm, ilk ve son 5 ==
++-------+-------------------+----------------+-------------------------------------------------------------------------------------------+
+|version|timestamp          |operation       |operationMetrics                                                                           |
++-------+-------------------+----------------+-------------------------------------------------------------------------------------------+
+|0      |2026-12-11 14:04:25|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 0, numOutputBytes -> 659, numAddedFiles -> 0}      |
+|1      |2026-12-11 14:05:04|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 1802, numOutputBytes -> 121753, numAddedFiles -> 3}|
+|2      |2026-12-11 14:05:11|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 2006, numOutputBytes -> 134269, numAddedFiles -> 3}|
+|3      |2026-12-11 14:05:22|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 2003, numOutputBytes -> 133451, numAddedFiles -> 3}|
+|4      |2026-12-11 14:05:34|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 2004, numOutputBytes -> 133594, numAddedFiles -> 3}|
++-------+-------------------+----------------+-------------------------------------------------------------------------------------------+
+only showing top 5 rows
+
++-------+-------------------+----------------+-------------------------------------------------------------------------------------------+
+|version|timestamp          |operation       |operationMetrics                                                                           |
++-------+-------------------+----------------+-------------------------------------------------------------------------------------------+
+|193    |2026-12-11 14:42:12|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 1804, numOutputBytes -> 121578, numAddedFiles -> 3}|
+|192    |2026-12-11 14:42:03|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 2004, numOutputBytes -> 133446, numAddedFiles -> 3}|
+|191    |2026-12-11 14:41:53|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 2004, numOutputBytes -> 133504, numAddedFiles -> 3}|
+|190    |2026-12-11 14:41:44|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 2001, numOutputBytes -> 134230, numAddedFiles -> 3}|
+|189    |2026-12-11 14:41:32|STREAMING UPDATE|{numRemovedFiles -> 0, numOutputRows -> 2002, numOutputBytes -> 133630, numAddedFiles -> 3}|
++-------+-------------------+----------------+-------------------------------------------------------------------------------------------+
+only showing top 5 rows
+

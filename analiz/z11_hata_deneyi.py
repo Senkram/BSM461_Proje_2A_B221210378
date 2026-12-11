@@ -15,6 +15,8 @@ MAGAZA_ID = 991
 URUN_ID = 991
 ILK_STOK = 20
 KARAR_KONU = "satis_kararlari_v2"
+# Deney indeksleri her çalıştırmada run_id ile ayrılır (önceki denemelerin belgeleri sayıma karışmasın).
+ON_EK = "z11_"
 
 
 def _ensure_topic(spark, topic):
@@ -52,7 +54,7 @@ def _publish_event(spark, topic, event):
 
 def _properties(spark):
     app = sys.modules["satis_akis"]
-    app._ensure_index("z11_stok_guncel", {
+    app._ensure_index(ON_EK + "stok_guncel", {
         "magaza_id": {"type": "integer"},
         "urun_id": {"type": "integer"},
         "magaza_metrekare": {"type": "integer"},
@@ -66,7 +68,7 @@ def _properties(spark):
         "son_kafka_partition": {"type": "integer"},
         "son_kafka_offset": {"type": "long"},
     })
-    app._ensure_index("z11_stok_uyarilari", {
+    app._ensure_index(ON_EK + "stok_uyarilari", {
         "magaza_id": {"type": "integer"},
         "urun_id": {"type": "integer"},
         "mevcut_stok": {"type": "integer"},
@@ -78,7 +80,7 @@ def _properties(spark):
         "olay_gecikmesi_ms": {"type": "long"},
         "batch_id": {"type": "long"},
     })
-    app._ensure_index("z11_satis_reddedilen", {
+    app._ensure_index(ON_EK + "satis_reddedilen", {
         "olay_id": {"type": "keyword"},
         "siparis_id": {"type": "keyword"},
         "magaza_id": {"type": "integer"},
@@ -137,7 +139,9 @@ def run():
     sys.path.insert(0, "/kit/is")
     import satis_akis as app
 
+    global ON_EK
     run_id = uuid.uuid4().hex[:10]
+    ON_EK = f"z11_{run_id}_"
     input_topic = f"z11_hata_{run_id}_olaylar"
     decision_topic = f"z11_hata_{run_id}_kararlar"
     checkpoint = f"s3a://islenmis/_checkpoint/z11/hata_deneyi/{run_id}/stok"
@@ -174,10 +178,10 @@ def run():
             "son_kafka_offset": -1,
         }
         app._bulk(
-            "z11_stok_guncel",
+            ON_EK + "stok_guncel",
             [(f"{MAGAZA_ID}:{URUN_ID}", initial)],
         )
-        app._es_json("POST", "/z11_stok_guncel/_refresh")
+        app._es_json("POST", f"/{ON_EK}stok_guncel/_refresh")
         events = _create_events(spark, input_topic, run_id)
 
         raw_mget = app._mget
@@ -189,7 +193,7 @@ def run():
         def prefixed(index):
             if index not in ("stok_guncel", "stok_uyarilari", "satis_reddedilen"):
                 raise RuntimeError(f"Unexpected Z11 index access: {index}")
-            return f"z11_{index}"
+            return f"{ON_EK}{index}"
 
         def isolated_mget(index, ids):
             return raw_mget(prefixed(index), ids)
@@ -289,12 +293,15 @@ def run():
             final_stock = app._mget(
                 "stok_guncel", [f"{MAGAZA_ID}:{URUN_ID}"]
             ).get(f"{MAGAZA_ID}:{URUN_ID}")
-            progress = second_query.lastProgress
+            # lastProgress, veri gelmeyen tetiklemelerde numInputRows=0 ile güncellenir; bu yüzden
+            # yeniden denemenin 2 satırı işlediği ilerleme kaydı recentProgress içinde aranır.
+            processed = sum(
+                int(p["numInputRows"]) for p in second_query.recentProgress
+            )
             if (
                 final_stock
                 and int(final_stock["son_kafka_offset"]) >= 1
-                and progress
-                and int(progress["numInputRows"]) >= 2
+                and processed >= 2
             ):
                 break
             time.sleep(2)
@@ -317,12 +324,12 @@ def run():
             for decision in unique_decisions.values()
         )
         raw_revenue = sum(float(decision["ciro_tutari"]) for decision in decisions)
-        app._es_json("POST", "/z11_stok_guncel/_refresh")
-        app._es_json("POST", "/z11_stok_uyarilari/_refresh")
-        app._es_json("POST", "/z11_satis_reddedilen/_refresh")
-        alert_count = app._es_json("GET", "/z11_stok_uyarilari/_count")["count"]
+        app._es_json("POST", f"/{ON_EK}stok_guncel/_refresh")
+        app._es_json("POST", f"/{ON_EK}stok_uyarilari/_refresh")
+        app._es_json("POST", f"/{ON_EK}satis_reddedilen/_refresh")
+        alert_count = app._es_json("GET", f"/{ON_EK}stok_uyarilari/_count")["count"]
         rejected_count = app._es_json(
-            "GET", "/z11_satis_reddedilen/_count"
+            "GET", f"/{ON_EK}satis_reddedilen/_count"
         )["count"]
 
         expected_ids = {event["olay_id"] for event in events}
@@ -363,7 +370,7 @@ def run():
             "girdi_konusu": input_topic,
             "karar_konusu": decision_topic,
             "es_indeksleri": (
-                "z11_stok_guncel|z11_stok_uyarilari|z11_satis_reddedilen"
+                f"{ON_EK}stok_guncel|{ON_EK}stok_uyarilari|{ON_EK}satis_reddedilen"
             ),
             "sonuc": "PASS",
         }

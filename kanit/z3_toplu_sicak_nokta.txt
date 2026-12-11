@@ -1,0 +1,10 @@
+urun_id                farklı=   500  en büyük pay=%24.67  en dolu/ortalama=3.164  bölümler=[788395, 389564, 197162, 158736, 140957, 131088, 117041, 70409]  süre ort=1.19 s
+magaza_id              farklı=    20  en büyük pay=%10.75  en dolu/ortalama=2.002  bölümler=[498894, 427719, 285867, 284224, 283064, 142429, 71155, 0]  süre ort=0.89 s
+tarih                  farklı=    14  en büyük pay=% 9.64  en dolu/ortalama=2.410  bölümler=[600405, 492369, 444311, 192107, 144098, 120062, 0, 0]  süre ort=1.13 s
+magaza_id:urun_id      farklı= 10000  en büyük pay=% 2.65  en dolu/ortalama=1.396  bölümler=[347854, 312711, 277292, 255942, 240870, 233871, 165714, 159098]  süre ort=0.73 s
+urun_id + tuz(0..7)    farklı=  4000  en büyük pay=% 3.10  en dolu/ortalama=1.157  bölümler=[288308, 281668, 274995, 265993, 252519, 220871, 220550, 188448]  süre ort=0.79 s
+→ /kit/kanit/z3_toplu_sicak_nokta.csv (5 satır)
+tekilleştirmeden: satır=1,996,603 net ciro=5,471,132,978.50 satılan adet=5,392,119
+tekilleştirince : satır=1,992,681 net ciro=5,460,328,429.88 satılan adet=5,381,523
+fark            : satır=3,922 ciro=10,804,548.62 adet=10,596
+→ 18 ölçüm satırı yazıldı: /kit/kanit/olcumler.csv

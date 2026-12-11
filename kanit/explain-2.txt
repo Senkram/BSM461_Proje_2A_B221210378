@@ -1,0 +1,89 @@
+# Join stratejisi ölçümündeki sorgu — sort-merge join (spark.sql.autoBroadcastJoinThreshold = -1)
+
+== Physical Plan ==
+AdaptiveSparkPlan (14)
++- HashAggregate (13)
+   +- HashAggregate (12)
+      +- Project (11)
+         +- SortMergeJoin Inner (10)
+            :- Sort (5)
+            :  +- Exchange (4)
+            :     +- Project (3)
+            :        +- Filter (2)
+            :           +- Scan parquet  (1)
+            +- Sort (9)
+               +- Exchange (8)
+                  +- Filter (7)
+                     +- Scan csv  (6)
+
+
+(1) Scan parquet 
+Output [4]: [urun_id#4990, adet#4991, tur#4993, tarih#4996]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,tur:string>
+
+(2) Filter
+Input [4]: [urun_id#4990, adet#4991, tur#4993, tarih#4996]
+Condition : (tur#4993 IN (satis,iade) AND isnotnull(urun_id#4990))
+
+(3) Project
+Output [2]: [urun_id#4990, adet#4991]
+Input [4]: [urun_id#4990, adet#4991, tur#4993, tarih#4996]
+
+(4) Exchange
+Input [2]: [urun_id#4990, adet#4991]
+Arguments: hashpartitioning(urun_id#4990, 8), ENSURE_REQUIREMENTS, [plan_id=3360]
+
+(5) Sort
+Input [2]: [urun_id#4990, adet#4991]
+Arguments: [urun_id#4990 ASC NULLS FIRST], false, 0
+
+(6) Scan csv 
+Output [3]: [urun_id#4973, kategori#4974, marka#4975]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string,marka:string>
+
+(7) Filter
+Input [3]: [urun_id#4973, kategori#4974, marka#4975]
+Condition : isnotnull(urun_id#4973)
+
+(8) Exchange
+Input [3]: [urun_id#4973, kategori#4974, marka#4975]
+Arguments: hashpartitioning(urun_id#4973, 8), ENSURE_REQUIREMENTS, [plan_id=3361]
+
+(9) Sort
+Input [3]: [urun_id#4973, kategori#4974, marka#4975]
+Arguments: [urun_id#4973 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [urun_id#4990]
+Right keys [1]: [urun_id#4973]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [4]: [urun_id#4990, adet#4991, kategori#4974, marka#4975]
+Input [5]: [urun_id#4990, adet#4991, urun_id#4973, kategori#4974, marka#4975]
+
+(12) HashAggregate
+Input [4]: [urun_id#4990, adet#4991, kategori#4974, marka#4975]
+Keys [3]: [kategori#4974, marka#4975, urun_id#4990]
+Functions [1]: [partial_sum(adet#4991)]
+Aggregate Attributes [1]: [sum#5995L]
+Results [4]: [kategori#4974, marka#4975, urun_id#4990, sum#5996L]
+
+(13) HashAggregate
+Input [4]: [kategori#4974, marka#4975, urun_id#4990, sum#5996L]
+Keys [3]: [kategori#4974, marka#4975, urun_id#4990]
+Functions [1]: [sum(adet#4991)]
+Aggregate Attributes [1]: [sum(adet#4991)#5912L]
+Results [4]: [kategori#4974, marka#4975, urun_id#4990, sum(adet#4991)#5912L AS adet#5913L]
+
+(14) AdaptiveSparkPlan
+Output [4]: [kategori#4974, marka#4975, urun_id#4990, adet#5913L]
+Arguments: isFinalPlan=false
+

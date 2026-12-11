@@ -1,0 +1,59 @@
+ham satır: 2,000,001   (6.2 s, şema elle)
+tekrar (birebir kopya): 3,927 · tekilleştirme sonrası aynı siparis_id'li satır grubu: 0
+boş/eksik alan sayıları: {'olay_zamani': 0, 'siparis_id': 705, 'magaza_id': 687, 'urun_id': 668, 'adet': 660, 'birim_fiyat': 672, 'tur': 711, '_bozuk_kayit': 0}
+geçersiz değer (adet<=0, fiyat<=0, bilinmeyen tur): 0
+bir üründe görülen en fazla farklı birim_fiyat: 1 (1 ise fiyat ürün başına sabit)
+→ /kit/kanit/toplu_kirli_veri.csv (10 satır)
+karantina: 2,722 · fiyatı düzeltilen: 671 · siparis_id boş tutulan: 704
+Parquet yazıldı: s3a://islenmis/satis/  1,993,352 satır (7.8 s)
+13:34:02 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+13:34:02 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 84.44% for 9 writers
+13:34:03 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 76.00% for 10 writers
+13:34:03 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 69.09% for 11 writers
+13:34:03 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 63.33% for 12 writers
+13:34:03 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 58.46% for 13 writers
+13:34:04 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 63.33% for 12 writers
+13:34:04 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 69.09% for 11 writers
+13:34:04 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 76.00% for 10 writers
+13:34:04 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 84.44% for 9 writers
+13:34:04 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
++-------+-------------------+---------+----------------------------------------------------------------------+
+|version|timestamp          |operation|operationMetrics                                                      |
++-------+-------------------+---------+----------------------------------------------------------------------+
+|1      |2026-12-11 13:34:08|WRITE    |{numFiles -> 1, numOutputRows -> 120099, numOutputBytes -> 2159010}   |
+|0      |2026-12-11 13:34:07|WRITE    |{numFiles -> 13, numOutputRows -> 1873253, numOutputBytes -> 33277987}|
++-------+-------------------+---------+----------------------------------------------------------------------+
+
+Delta: sürüm 0 = 1,873,253 satır · son sürüm = 1,993,352 satır (eklenen gün 2026-12-10)
+→ kanit/explain-1.txt
+→ /kit/kanit/toplu_soru1_urun.csv (500 satır)
+→ /kit/kanit/toplu_soru1_kategori.csv (8 satır)
+→ /kit/kanit/toplu_soru2_magaza.csv (20 satır)
+→ /kit/kanit/toplu_soru2_gun_saat.csv (98 satır)
+→ /kit/kanit/toplu_soru2_gun.csv (7 satır)
+En çok satan 10 ürün:
+  urun   1 elektronik marka-09  satılan=1,328,571  iade oranı=4.480%
+  urun   2 giyim      marka-25  satılan=571,123  iade oranı=4.401%
+  urun   3 elektronik marka-32  satılan=350,526  iade oranı=4.381%
+  urun   4 gıda       marka-36  satılan=247,430  iade oranı=4.328%
+  urun   5 oyuncak    marka-23  satılan=189,893  iade oranı=4.486%
+  urun   6 giyim      marka-13  satılan=151,564  iade oranı=4.312%
+  urun   7 ev         marka-12  satılan=124,740  iade oranı=4.633%
+  urun   8 kozmetik   marka-23  satılan=107,392  iade oranı=4.485%
+  urun   9 spor       marka-22  satılan=92,926  iade oranı=4.397%
+  urun  10 gıda       marka-28  satılan=81,465  iade oranı=4.226%
+broadcast    exchange=1  süreler=[0.03, 0.03, 0.04]  ortalama=0.03 s
+sort-merge   exchange=2  süreler=[0.32, 0.4, 0.27]  ortalama=0.33 s
+→ kanit/explain-2.txt · broadcast 0.03 s ↔ sort-merge 0.33 s
+→ 18 ölçüm satırı yazıldı: /kit/kanit/olcumler.csv

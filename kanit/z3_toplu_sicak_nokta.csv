@@ -1,0 +1,6 @@
+aday_anahtar,farkli_deger,en_buyuk_anahtar_satir,en_buyuk_pay_yuzde,en_dolu_bolum_ortalama_orani,en_dolu_bolum,en_bos_bolum,sure_ort_s,sureler_s
+urun_id,500,491673,24.666,3.164,788395,70409,1.194,1.448|1.075|1.060
+magaza_id,20,214197,10.746,2.002,498894,0,0.889,0.917|0.883|0.867
+tarih,14,192107,9.637,2.41,600405,0,1.133,1.058|1.050|1.291
+magaza_id:urun_id,10000,52868,2.652,1.396,347854,159098,0.728,0.716|0.728|0.740
+urun_id + tuz(0..7),4000,61717,3.096,1.157,288308,188448,0.794,0.755|0.826|0.801

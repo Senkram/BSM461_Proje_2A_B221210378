@@ -1,0 +1,14 @@
+test_esit_kalanlarda_magaza_numarasina_gore_tie_break (test_stok.DagitStokTest.test_esit_kalanlarda_magaza_numarasina_gore_tie_break) ... ok
+test_gecersiz_magaza_alani_reddedilir (test_stok.DagitStokTest.test_gecersiz_magaza_alani_reddedilir) ... ok
+test_toplami_korur_ve_tamsayi_stok_uretir (test_stok.DagitStokTest.test_toplami_korur_ve_tamsayi_stok_uretir) ... ok
+test_satis_stok_yetmiyorsa_tamamini_reddeder (test_stok.UygulaStokOlayiTest.test_satis_stok_yetmiyorsa_tamamini_reddeder) ... ok
+test_stok_girisi_ekler_iade_stogu_degistirmez (test_stok.UygulaStokOlayiTest.test_stok_girisi_ekler_iade_stogu_degistirmez) ... ok
+test_stok_yetiyorsa_satisi_kabul_eder (test_stok.UygulaStokOlayiTest.test_stok_yetiyorsa_satisi_kabul_eder) ... ok
+test_diger_sablonlarda_onceki_anahtar_davranisi_korunur (test_uretici.KafkaMesajAnahtariTest.test_diger_sablonlarda_onceki_anahtar_davranisi_korunur) ... ok
+test_kirli_satis_olayinda_anahtar_olusturmaz (test_uretici.KafkaMesajAnahtariTest.test_kirli_satis_olayinda_anahtar_olusturmaz) ... ok
+test_satis_anahtari_magaza_ve_urunu_birlikte_kullanir (test_uretici.KafkaMesajAnahtariTest.test_satis_anahtari_magaza_ve_urunu_birlikte_kullanir) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

@@ -1,0 +1,33 @@
+# Z7 yan bulgu: Delta şema zorlaması — fazladan 'kopya' sütunuyla overwrite reddedildi, tablo değişmedi
+# komut: spark-submit --driver-memory 2g --master local[4] analiz/z7_delta_deney.py --kip yaz --hedef delta (kopya sütunu düşürülmeden önceki sürüm)
+pyspark.errors.exceptions.captured.AnalysisException: [_LEGACY_ERROR_TEMP_DELTA_0007] A schema mismatch detected when writing to the Delta table (Table ID: 2028b2c9-cbfb-4ff2-a014-8b598c9123c2).
+To enable schema migration using DataFrameWriter or DataStreamWriter, please set:
+'.option("mergeSchema", "true")'.
+For other operations, set the session configuration
+spark.databricks.delta.schema.autoMerge.enabled to "true". See the documentation
+specific to the operation for details.
+
+Table schema:
+root
+-- olay_zamani: timestamp (nullable = true)
+-- siparis_id: string (nullable = true)
+-- magaza_id: integer (nullable = true)
+-- urun_id: integer (nullable = true)
+-- adet: integer (nullable = true)
+-- birim_fiyat: double (nullable = true)
+-- tur: string (nullable = true)
+-- fiyat_duzeltildi: boolean (nullable = true)
+-- siparis_id_bos: boolean (nullable = true)
+-- tarih: date (nullable = true)
+
+
+Data schema:
+root
+-- olay_zamani: timestamp (nullable = true)
+-- siparis_id: string (nullable = true)
+-- magaza_id: integer (nullable = true)
+-- urun_id: integer (nullable = true)
+-- adet: integer (nullable = true)
+-- birim_fiyat: double (nullable = true)
+-- tur: string (nullable = true)
+-- fiyat_duzeltildi: boolean (nullable = true)

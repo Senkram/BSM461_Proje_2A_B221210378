@@ -1,0 +1,6 @@
+%4|1797000219.995|GETPID|rdkafka#producer-2| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+acks=all+idempotent    verim=  63136 msg/s  p50= 837.26 ms  p99= 857.89 ms  hata=0  (94798|46417|48195)
+acks=all               verim=  48839 msg/s  p50= 982.24 ms  p99=1001.36 ms  hata=0  (48802|48977|48736)
+acks=1                 verim=  48740 msg/s  p50= 980.91 ms  p99=1001.35 ms  hata=0  (48710|48664|48845)
+acks=0                 verim=  48867 msg/s  p50= 979.89 ms  p99=1000.76 ms  hata=0  (48853|48837|48910)
+→ 8 ölçüm satırı yazıldı: /kit/kanit/olcumler.csv

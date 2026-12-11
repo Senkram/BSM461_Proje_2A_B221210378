@@ -1,0 +1,12 @@
+JSON   : 14 dosya, 293.3 MiB, sorgu ort 0.86 s [0.9095962047576904, 0.852602481842041, 0.818833589553833]
+Parquet: 14 dosya, 33.8 MiB, sorgu ort 0.22 s [0.21597909927368164, 0.2243807315826416, 0.2090284824371338]  (oran 0.115)
+codec snappy: 14 dosya, 33.81 MiB, yazma 4.7 s, okuma ort 0.179 s [0.16493892669677734, 0.17410922050476074, 0.19744110107421875]
+codec zstd  : 14 dosya, 25.25 MiB, yazma 2.7 s, okuma ort 0.174 s [0.1729874610900879, 0.17873287200927734, 0.17031049728393555]
+codec gzip  : 14 dosya, 24.60 MiB, yazma 3.5 s, okuma ort 0.192 s [0.2053508758544922, 0.1983635425567627, 0.17082643508911133]
+codec none  : 14 dosya, 59.99 MiB, yazma 2.6 s, okuma ort 0.194 s [0.20864582061767578, 0.18297505378723145, 0.19077110290527344]
+→ /kit/kanit/z2_codec.csv (4 satır)
+tarih başına 1 dosya : 14 dosya, ort 2.42 MiB, listeleme ort 0.018 s
+küçük dosyalı       : 2800 dosya, ort 17.6 KiB, listeleme ort 2.384 s, sorgu ort 4.70 s [5.053921222686768, 4.593069791793823, 4.461638927459717]
+birleştirilmiş      : 14 dosya, ort 2.53 MiB, sorgu ort 0.28 s [0.2825040817260742, 0.2815282344818115, 0.28558850288391113], birleştirme 5.7 s
+→ /kit/kanit/z4_dosya_duzeni.csv (3 satır)
+→ 33 ölçüm satırı yazıldı: /kit/kanit/olcumler.csv
