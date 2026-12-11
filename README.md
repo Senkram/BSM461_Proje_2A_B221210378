@@ -6,7 +6,7 @@
 | Grup kodu | **B221210378** (veri ve senaryo bu koddan türetilir) |
 | Şube | **2A** |
 | Şablon | **Şablon 2 — satış/stok** (`--sablon satis`) |
-| Üyeler | _Ad Soyad (B221210378)_ · _Ad Soyad (G231210381)_ — **teslimden önce doldurulacak** |
+| Üyeler | Kadir Tuna Yiğit (B221210378) · M. Yusuf Derdiyok (G231210381) |
 | Teslim etiketi | `teslim` (değerlendirilen commit: `git rev-parse teslim`) |
 
 Bir mağaza zincirinin (20 mağaza, 500 ürün) satış, iade ve stok girişi olaylarından **anlık stok, kritik stok

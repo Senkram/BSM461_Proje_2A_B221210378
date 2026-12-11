@@ -1,5 +1,7 @@
 # Rapor Girdi Paketi — BSM 461 · Grup B221210378 · Şube 2A · Şablon 2 (satış/stok)
 
+Üyeler: Kadir Tuna Yiğit (B221210378) · M. Yusuf Derdiyok (G231210381)
+
 > Raporu ve sunumu yazacak kişi/araç için hazırlandı. **Her sayının yanında kaynağı var** (`kanit/…`, ölçümler için
 > `kanit/olcumler.csv` içindeki `id`). Rapora bu dosyada olmayan bir sayı girmemeli. Ölçüm tarihi: 11 Aralık 2026
 > (UTC 13:20–14:50), Windows 11 + Docker Desktop (20 CPU, Docker VM 8 GB), sürümler `kanit/bilesen_surumleri.txt`.
@@ -298,7 +300,7 @@ Ortam deneylerden sonra sağlıklı: Kafka `healthy` (`kirilma-deneyi.txt` sonu)
 | `message.timeout.ms` aşımında üretici kaybı | Ölçülmedi | Kafka 5 dk+ kapatılmadı |
 | Delta `OPTIMIZE`/`VACUUM` | Yapılmadı | Küçük dosya problemi ölçüldü, çözüm compaction ile gösterildi (Z4) |
 | Sıfırdan deneme (boş klasör, `down -v`) | **Kısmen** — bu makinede resmî imajlar temiz indirilip `./dogrula.sh --tam` ✅ (imaj ve container'lar sıfırdan; volume'lar eski). Temiz klonla tam deneme bir üye tarafından yapılmalı | `down -v` ölçüm ortamını silerdi |
-| Üye adları, katkı beyanı | `[DOLDURULACAK]` | |
+| Katkı beyanı (kim ne yaptı) | `[DOLDURULACAK]` | Üyeler: Kadir Tuna Yiğit (B221210378), M. Yusuf Derdiyok (G231210381) |
 
 ## Ekran görüntüleri — rapordaki yerleri
 
