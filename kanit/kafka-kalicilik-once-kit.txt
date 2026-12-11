@@ -1,0 +1,25 @@
+### Tarih (UTC): 2026-12-11T15:23:23Z
+### Kafka ortamı: KAFKA_LOG_DIRS=<tanımsız>
+### Etkin log.dirs (server.properties; satır yoksa Kafka varsayılanı /tmp/kafka-logs):
+(log.dirs satırı yok)
+### Kafka'nın gerçekte yazdığı klasör (meta.properties konumu):
+/tmp/kafka-logs/meta.properties
+### Volume (/var/lib/kafka/data) içeriği:
+(dosya sayısı: 0)
+### 1) Konu oluştur, 1000 mesaj yaz
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic kalicilik_testi.
+Yeniden oluşturmadan ÖNCE uç offset'ler (bölüm:offset):
+kalicilik_testi:0:0
+kalicilik_testi:1:1000
+kalicilik_testi:2:0
+TOPLAM_ONCE=1000
+### 2) Kafka container'ını yeniden oluştur (docker compose up -d --force-recreate kafka; volume silinmez)
+ Container bsm461-kafka  Waiting
+ Container bsm461-kafka  Healthy
+### 3) Yeniden oluşturduktan SONRA
+Konu listesi:
+
+Error occurred: Could not match any topic-partitions with the specified filters
+TOPLAM_SONRA=0
+SONUÇ: KAYIP — önce 1000 mesaj vardı, sonra 0.

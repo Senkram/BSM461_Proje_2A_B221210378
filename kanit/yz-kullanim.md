@@ -25,6 +25,8 @@
 | 8 | Z6 | `analiz/z6_ciro_sorgu_olcum.py` yazdı ve çalıştırdı | `kanit/z6_ciro_sorgu.csv` | [DOLDURULACAK] |
 | 9 | Z10 grafikler | `analiz/grafikler.py` yazdı; bulgu cümleleri CSV'den hesaplanıyor | `kanit/grafik*.png`, `grafik_bulgulari.txt` | [DOLDURULACAK] |
 | 10 | README + rapor girdileri | Proje README'sini yazdı; `kanit/RAPOR_GIRDILERI.md` | — | [DOLDURULACAK] |
+| 11 | Git / teslim | Yerel geçmişi GitHub'daki "Protatip" commit'inin üstüne taşıdı (üyenin commit'i korundu), betiklerin çalıştırma iznini geri verdi, `main` ve `teslim` etiketini gönderdi | `git log` | [DOLDURULACAK] |
+| 12 | Docker onarımı + Kafka kalıcılığı | Bozulmayı teşhis etti (üye Docker Desktop ayarını değiştirdi); resmî imajlarla doğrulama; kitte `KAFKA_LOG_DIRS` eksikliğini buldu, `analiz/kafka_kalicilik_testi.sh` ile önce/sonra ölçtü ve `docker-compose.yml`'yi düzeltti | `kanit/docker-katman-bozulmasi.txt`, `kanit/kafka-kalicilik-*.txt` | [DOLDURULACAK] |
 
 ## 3. YZ'nin yapmadığı / insanın yapması gereken
 

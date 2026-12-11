@@ -148,6 +148,8 @@ ve `satis_kararlari_v2`'yi doldurur; ham `satislar` konusu ve S3/Delta arşivi d
 | `satis_akis_calisma.log` | deneyler boyunca `is/satis_akis.py --cikti es` günlüğü |
 | `z8_acks.csv/.txt` | `analiz/z8_acks_olcum.py` (`z8_acks_ilk_deneme_*.txt`: geçersiz ilk deneme) |
 | `z11_hata_deneyi.csv/.log` | `analiz/z11_hata_deneyi.py` (`z11_hata_deneyi_*_deneme_*.log`: düzeltme öncesi başarısız denemeler) |
+| `kafka-kalicilik-once-kit.txt`, `kafka-kalicilik-sonra-duzeltme.txt` | `analiz/kafka_kalicilik_testi.sh` (kit ayarı ↔ `KAFKA_LOG_DIRS` düzeltmesi) |
+| `docker-katman-bozulmasi.txt` | bozuk imaj belirtileri (oturum çıktısından) + depo yenilendikten sonra canlı kontrol |
 | `kirilma-bellek-oom.txt` | 1 GB sürücüyle `z7_delta_deney.py --kip yaz` (OOM) |
 | `z3_partition_2026-12-04_50475kayit.csv` | 4 Aralık'taki ilk Kafka bölüm ölçümü (karşılaştırma için) |
 | `birim_testleri.txt`, `bilesen_surumleri.txt` | `python -m unittest discover` · `docker compose images` vb. |
@@ -161,18 +163,22 @@ ve `satis_kararlari_v2`'yi doldurur; ham `satislar` konusu ve S3/Delta arşivi d
 |---|---|
 | `araclar/uretici.py` | Satış Kafka anahtarı `magaza_id:urun_id` (eksikse anahtarsız); akışta her özgün olaya `olay_id` (kasıtlı tekrar aynı kimlik) |
 | `araclar/ortak.py`, `is/akis_iskelet.py` | Satış anahtarı/şeması (`olay_id`) |
-| `araclar/Dockerfile` | `matplotlib` eklendi (grafikler) — imaj etiketi `bsm461-araclar:3` (`docker-compose.yml`'de yalnızca bu etiket değişti) |
+| `araclar/Dockerfile` | `matplotlib` eklendi (grafikler) — imaj etiketi `bsm461-araclar:3` |
+| `docker-compose.yml` | (1) `bsm461-araclar:3` etiketi; (2) Kafka'ya `KAFKA_LOG_DIRS: /var/lib/kafka/data`. Kit ayarında bu yoktu: `kafka-veri` volume'u bağlı ama boş kalıyor, Kafka varsayılan `/tmp/kafka-logs`'a yazıyordu → container yeniden oluşunca (`down`, `up --force-recreate`, imaj güncelleme) **bütün Kafka geçmişi siliniyordu**. Ölçüm: 1000 mesaj → yeniden oluşturma sonrası 0 (kit) ↔ 1000 (düzeltme) — `kanit/kafka-kalicilik-*.txt`. `stop`/`start` veriyi korur (E6 deneyi bu yüzden geçerli). |
 | `is/toplu_is.py` | Kit iskeleti yerine Şablon 2 toplu hattı |
 | `analiz/z11_hata_deneyi.py` | (1) bekleme koşulu `lastProgress` yerine `recentProgress` (boş tetiklemeler `numInputRows=0` yazıyordu → yanlış zaman aşımı); (2) `z11_` ES indeksleri her çalıştırmada `run_id` ile ayrılır (önceki denemenin belgeleri sayıma karışıyordu). Başarısız iki deneme `kanit/z11_hata_deneyi_*.log` |
-| Yeni | `is/satis_akis.py`, `is/satis_projeksiyon_yenile.py`, `araclar/stok.py`, `araclar/test_*.py`, `analiz/*.py`, `analiz/z7_atomik_deney.sh` |
+| Yeni | `is/satis_akis.py`, `is/satis_projeksiyon_yenile.py`, `araclar/stok.py`, `araclar/test_*.py`, `analiz/*.py`, `analiz/*.sh` |
 | `.gitignore` | `docker-compose.override.yml` (makineye özel ayar, depoya girmez) |
 | `README.md` | Proje README'si; kitin orijinal README'si `docs/KIT_README.md` |
 
 **Bu bilgisayara özel not (depoda değil):** Ölçümlerin yapıldığı Windows makinede Docker Desktop bir çökme sırasında
 containerd katmanlarını yarım bıraktı (`apache/kafka:4.0.0` içinde `libjvm.so` 20 MiB'ta kesik → JVM "Bus error";
 seaweedfs amd64 taban katmanı "failed to stat parent"). Bu makinede yerel `docker-compose.override.yml` ile aynı
-sürümün `apache/kafka-native:4.0.0` (GraalVM yerel derleme) ve seaweedfs `linux/386` yapısı kullanıldı. Temiz bir
-makinede override gerekmez; depodaki `docker-compose.yml` resmî imajları kullanır.
+sürümün `apache/kafka-native:4.0.0` (GraalVM yerel derleme) ve seaweedfs `linux/386` yapısı kullanıldı; bu
+README'deki ölçümler bu düzenle alındı. 11 Aralık'ta Docker Desktop'ın imaj deposu containerd'den klasik `overlay2`'ye
+alınarak (Settings → General → "Use containerd for pulling and storing images" kapalı) imajlar temiz indirildi; override
+kaldırıldı ve depodaki `docker-compose.yml` resmî imajlarla `./dogrula.sh --tam` tamamen ✅ geçti. Temiz bir makinede
+override gerekmez.
 
 ## 6. Bilinçli sadeleştirmeler ve bilinen sınırlar
 
@@ -188,7 +194,7 @@ makinede override gerekmez; depodaki `docker-compose.yml` resmî imajları kulla
 
 ```bash
 docker compose --profile pano stop                                        # durdur (veri durur)
-docker compose --profile arama --profile pano --profile servis down       # kapsayıcıları kaldır (veri durur)
+docker compose --profile arama --profile pano --profile servis down       # kapsayıcıları kaldır (veri volume'larda durur; Kafka için KAFKA_LOG_DIRS gerekli, §5)
 docker compose --profile arama --profile pano --profile servis down -v    # ⚠️ BÜTÜN VERİYİ siler (geri alınamaz)
 ```
 

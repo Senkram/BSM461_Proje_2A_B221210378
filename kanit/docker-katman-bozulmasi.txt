@@ -1,0 +1,23 @@
+# Docker katman bozulması — kanıt
+
+## A) Bozuk hâl (containerd imaj deposu, 11 Aralık 2026, imaj deposu değiştirilmeden hemen önce)
+# Not: bu bölüm oturumdaki komut çıktısından aynen aktarıldı; bozuk depo artık kullanılmadığı için yeniden üretilemez.
+$ docker run --rm --entrypoint /opt/java/openjdk/bin/java apache/kafka:4.0.0 -version; echo "exit=$?"
+exit=135
+$ docker run --rm --entrypoint sh apache/kafka:4.0.0 -c 'ls -l /opt/java/openjdk/lib/server/libjvm.so'
+-rw-r--r-- 1 root root 20971520 Jan 21  2025 /opt/java/openjdk/lib/server/libjvm.so
+$ docker run --rm --platform linux/amd64 --entrypoint /usr/bin/weed chrislusf/seaweedfs:4.48 version
+docker: Error response from daemon: apply layer error for "": failed to prepare extraction snapshot "extract-551555942-Nj0D sha256:3cbbcc811cef71523480201be812eab1bbe2b40513aa3ae4dc1e653347bb34ad": failed to stat parent: stat /var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/573/fs: no such file or directory
+$ docker system df
+Error response from daemon: failed to calculate image disk usage: lstat /var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/574/fs: no such file or directory
+
+## B) Düzeltme sonrası (canlı ölçüm, 2026-12-11T15:26:45Z)
+$ docker info (depo sürücüsü)
+Storage Driver: overlay2
+$ docker run --rm --entrypoint sh apache/kafka:4.0.0 -c "ls -l .../libjvm.so; java -version"
+-rw-r--r-- 1 root root 26749200 Jan 21  2025 /opt/java/openjdk/lib/server/libjvm.so
+openjdk version "21.0.6" 2025-01-21 LTS
+exit=0
+$ docker run --rm --entrypoint /usr/bin/weed chrislusf/seaweedfs:4.48 version
+version 30GB 4.48 530be3e37 linux amd64
+mimari: linux/amd64

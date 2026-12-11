@@ -16,14 +16,15 @@ Sunum **Kibana 8.15.3** + `analiz/grafikler.py`. Ham depolama **SeaweedFS 4.48 (
 (Parquet, karantina, checkpoint), `tablolar` (Delta 3.2.1). Toplu işleme **Spark 3.5.3** (`is/toplu_is.py`).
 Ara konu: `satis_kararlari_v2` (stok kararları → ciro akışı). MongoDB 7.0 kitte var, **kullanılmadı**.
 
-Bu makinede yerel override: Kafka için `apache/kafka-native:4.0.0` (aynı Kafka sürümü, GraalVM), SeaweedFS
-`linux/386` yapısı — nedeni Docker katman bozulması (README §5); depodaki compose resmî imajları kullanır.
+Ölçümler bu makinede yerel override ile alındı: Kafka için `apache/kafka-native:4.0.0` (aynı Kafka sürümü, GraalVM),
+SeaweedFS `linux/386` yapısı — nedeni Docker katman bozulması (README §5). Sonradan Docker'ın imaj deposu
+yenilendi; override kaldırılıp depodaki compose resmî imajlarla `./dogrula.sh --tam` tamamen ✅ geçti.
 
 **Garanti tablosu** (kit = `docker-compose.yml`'deki gerçek ayar; üretim = olması gereken):
 
 | Ok | ① Kopya (kit → üretim) | ② Sıra garantisi | ③ Ağ bölünürse / bileşen düşerse |
 |---|---|---|---|
-| Kaynak → Kafka | RF=1 → RF=3, `min.insync.replicas=2`; üretici `acks=all` + idempotent | Aynı `magaza_id:urun_id` aynı bölüme → çift başına sıra; bölümler arası yok | Üretici tamponlar ve yeniden dener (E6: 60 s kesinti, 48.000/48.000 teslim, `kanit/kirilma-deneyi.txt`); `message.timeout.ms` (librdkafka varsayılanı 300 s) aşılırsa mesaj düşer — ölçülmedi |
+| Kaynak → Kafka | RF=1 → RF=3, `min.insync.replicas=2`; üretici `acks=all` + idempotent. Kit ayarında Kafka diske bile kalıcı yazmıyordu (`/tmp/kafka-logs`, container yeniden oluşunca 1000/1000 mesaj kayıp) → `KAFKA_LOG_DIRS` ile volume'a alındı (1000/1000 kaldı) | Aynı `magaza_id:urun_id` aynı bölüme → çift başına sıra; bölümler arası yok | Üretici tamponlar ve yeniden dener (E6: 60 s kesinti, 48.000/48.000 teslim, `kanit/kirilma-deneyi.txt`); `message.timeout.ms` (librdkafka varsayılanı 300 s) aşılırsa mesaj düşer — ölçülmedi |
 | Kafka → Spark akış | Spark `local[*]` tek süreç → küme + checkpoint S3'te | Bölüm içinde ofset sırası; stok kodu (`_write_stock_batch`) `(partition, offset)` ile sıralar, eski ofseti atlar | Kafka düşünce sorgu bekler, hata vermeden toparlanır (E6: 74–78 s yığın); akış çökerse checkpoint'ten devam (E4: 0 kayıp, 0 çift karar) |
 | Kafka → Delta ham arşiv | S3 tek düğüm → çoğaltmalı nesne deposu | Ofset sırası korunmaz (append) — arşiv için gerekmez | Delta commit atomik; yarım mikro-yığın görünmez (Z7 deneyi aynı mekanizma) |
 | Spark akış → ES | ES tek düğüm, replika 0 → ≥1 replika | Çift başına ofset sırası (`son_kafka_offset` belgede) | ES düşerse `foreachBatch` hata → sorgu durur, yeniden başlatınca aynı yığın tekrar (Z11 betiği: tekrar `olay_id` ile zararsız) |
@@ -273,7 +274,8 @@ müşteri anahtarına göre bölümlenir, erişim rol tabanlı olur.
 | Sıcak anahtar | `urun_id` ile bölümleme | Spark UI'da tek uzun görev | en dolu bölüm ortalamanın 3,16 katı | bileşik anahtar (1,40) ya da tuzlama (1,16) |
 | Küçük dosyalar | akış her 10 s'de 3 dosya; `repartition(200)` | listeleme ve sorgu süresi | 2.800 dosyada sorgu 4,70 s ↔ 0,28 s | compaction / Delta `OPTIMIZE` |
 | Tepe yük | 800/s (2× tepe) | "falling behind", uyarı gecikmesi | kırılmadı: p99 13,5 s; bazı yığınlar 10,3–11,5 s | 800/s üstü ölçülmedi; bölüm + çekirdek artır |
-| Docker katman bozulması (ortamda yaşandı) | Docker Desktop çökmesi | JVM "Bus error", `failed to stat parent` | kafka `libjvm.so` 20 MiB'ta kesik | Yerel override (README §5); üretimde imaj özeti doğrulama |
+| Kafka verisi volume'da değil (kit ayarı, gerçek deney) | container yeniden oluşturma (`down`, `up --force-recreate`, imaj güncelleme) | Konu listesi boş; akış checkpoint'indeki ofsetler artık yok; projeksiyon yeniden kurma (`satis_projeksiyon_yenile.py`) kaynaksız kalır | kit: 1000 mesaj → **0**; `KAFKA_LOG_DIRS=/var/lib/kafka/data` ile 1000 → 1000 (`kanit/kafka-kalicilik-*.txt`). `stop`/`start` veriyi korur (E6 geçerli) | `KAFKA_LOG_DIRS` volume'a (yapıldı); üretimde RF=3 — tek diskin kaybı da tolere edilsin. Ders: "volume bağlı" ≠ "veri kalıcı"; kalıcılık yeniden oluşturma testiyle doğrulanmalı |
+| Docker katman bozulması (ortamda yaşandı) | Docker Desktop çökmesi (imaj açılırken) | JVM "Bus error" (çıkış 135), `failed to stat parent` | kafka `libjvm.so` 20.971.520 B'ta kesik (sağlam: 26.749.200 B); silip yeniden çekmek düzeltmedi (bozuk alt katman yeniden kullanıldı) — `kanit/docker-katman-bozulmasi.txt` | Geçici: yerel override; kalıcı: imaj deposu yenilendi (README §5). Üretimde imaj özeti/sağlık kontrolü |
 
 Ortam deneylerden sonra sağlıklı: Kafka `healthy` (`kirilma-deneyi.txt` sonu), akış işi çalışıyor.
 
@@ -293,7 +295,7 @@ Ortam deneylerden sonra sağlıklı: Kafka `healthy` (`kirilma-deneyi.txt` sonu)
 | 800 olay/s üstü kırılma noktası, RF=3 acks bedeli, eşzamanlı ES okuma yükü | Ölçülmedi | Tek makine / zaman |
 | `message.timeout.ms` aşımında üretici kaybı | Ölçülmedi | Kafka 5 dk+ kapatılmadı |
 | Delta `OPTIMIZE`/`VACUUM` | Yapılmadı | Küçük dosya problemi ölçüldü, çözüm compaction ile gösterildi (Z4) |
-| Sıfırdan deneme (boş klasör, `down -v`) | **Yapılmadı** — teslimden önce bir üye yapmalı | Ölçüm ortamı silinirdi |
+| Sıfırdan deneme (boş klasör, `down -v`) | **Kısmen** — bu makinede resmî imajlar temiz indirilip `./dogrula.sh --tam` ✅ (imaj ve container'lar sıfırdan; volume'lar eski). Temiz klonla tam deneme bir üye tarafından yapılmalı | `down -v` ölçüm ortamını silerdi |
 | Üye adları, katkı beyanı | `[DOLDURULACAK]` | |
 
 ## Ekran görüntüleri — rapordaki yerleri
