@@ -15,19 +15,19 @@
 
 | # | Adım | YZ'nin yaptığı | Çıktı | Doğrulayan üye |
 |---|---|---|---|---|
-| 1 | Ortam (Faz A) | Docker Desktop çökmesi sonrası bozuk imaj katmanlarını teşhis etti (kafka `libjvm.so` 20 MiB'ta kesik); yerel `docker-compose.override.yml` ile `apache/kafka-native:4.0.0` ve seaweedfs `linux/386` kullandı; `dogrula.sh --tam` çalıştırdı | `kanit/dogrula-tam.txt`, `kanit/bilesen_surumleri.txt` | M. Yusuf Derdiyok |
-| 2 | Z11 betiği | Çalıştırdı; iki hata buldu ve düzeltti: `lastProgress` yarışı → `recentProgress`; sabit `z11_` indeks adları → `run_id`'li | `kanit/z11_hata_deneyi.csv` (PASS) + 2 başarısız deneme günlüğü | Kadir Tuna Yiğit |
-| 3 | Toplu hat (Z5/Z10) | `is/toplu_is.py`'yi Şablon 2 için baştan yazdı (şema, kirli veri kararı, Parquet, Delta 2 sürüm, join, 2 soru, explain, join stratejisi ölçümü) | `kanit/toplu_is.txt`, `explain-1/2.txt`, `toplu_*.csv` | Kadir Tuna Yiğit |
-| 4 | Z2/Z4 | `analiz/z2_z4_depolama_olcum.py` yazdı ve çalıştırdı | `kanit/z2_z4_depolama.txt`, `z2_codec.csv`, `z4_dosya_duzeni.csv` | M. Yusuf Derdiyok |
+| 1 | Ortam (Faz A) | Docker Desktop çökmesi sonrası bozuk imaj katmanlarını teşhis etti (kafka `libjvm.so` 20 MiB'ta kesik); yerel `docker-compose.override.yml` ile `apache/kafka-native:4.0.0` ve seaweedfs `linux/386` kullandı; `dogrula.sh --tam` çalıştırdı | `kanit/dogrula-tam.txt`, `kanit/bilesen_surumleri.txt` | Kadir Tuna Yiğit |
+| 2 | Z11 betiği | Çalıştırdı; iki hata buldu ve düzeltti: `lastProgress` yarışı → `recentProgress`; sabit `z11_` indeks adları → `run_id`'li | `kanit/z11_hata_deneyi.csv` (PASS) + 2 başarısız deneme günlüğü | M. Yusuf Derdiyok |
+| 3 | Toplu hat (Z5/Z10) | `is/toplu_is.py`'yi Şablon 2 için baştan yazdı (şema, kirli veri kararı, Parquet, Delta 2 sürüm, join, 2 soru, explain, join stratejisi ölçümü) | `kanit/toplu_is.txt`, `explain-1/2.txt`, `toplu_*.csv` | Kadir Tuna Yiğit (Z5) + M. Yusuf Derdiyok (Z10) |
+| 4 | Z2/Z4 | `analiz/z2_z4_depolama_olcum.py` yazdı ve çalıştırdı | `kanit/z2_z4_depolama.txt`, `z2_codec.csv`, `z4_dosya_duzeni.csv` | Kadir Tuna Yiğit |
 | 5 | Z3 toplu | `analiz/z3_toplu_sicak_nokta.py` yazdı ve çalıştırdı | `kanit/z3_toplu_sicak_nokta.*` | Kadir Tuna Yiğit |
 | 6 | Z7 | `analiz/z7_delta_deney.py`, `z7_atomik_deney.sh`, `z7_s3_izle.py` yazdı; deneyi 5 kez ayarlayarak tekrarladı (OOM, şema uyuşmazlığı, zamanlama) — son geçerli çalıştırma kanıtta | `kanit/delta-surumler.txt`, `delta-atomik-deney.txt`, `delta-sema-zorlama.txt` | M. Yusuf Derdiyok |
 | 7 | Z8/Z11 akış deneyleri | `analiz/z8_akis_olcum.py`, `analiz/akis_deneyi.sh`, `analiz/z8_acks_olcum.py` yazdı; E1–E6 deneylerini çalıştırdı | `kanit/akis_deneyleri.csv`, `akis_E*.txt`, `kirilma-deneyi.txt`, `z8_acks.csv` | M. Yusuf Derdiyok |
 | 8 | Z6 | `analiz/z6_ciro_sorgu_olcum.py` yazdı ve çalıştırdı | `kanit/z6_ciro_sorgu.csv` | Kadir Tuna Yiğit |
-| 9 | Z10 grafikler | `analiz/grafikler.py` yazdı; bulgu cümleleri CSV'den hesaplanıyor | `kanit/grafik*.png`, `grafik_bulgulari.txt` | Kadir Tuna Yiğit |
+| 9 | Z10 grafikler | `analiz/grafikler.py` yazdı; bulgu cümleleri CSV'den hesaplanıyor | `kanit/grafik*.png`, `grafik_bulgulari.txt` | M. Yusuf Derdiyok |
 | 10 | README + rapor girdileri | Proje README'sini yazdı; `kanit/RAPOR_GIRDILERI.md` | — | Kadir Tuna Yiğit + M. Yusuf Derdiyok |
 | 11 | Git / teslim | Yerel geçmişi GitHub'daki "Protatip" commit'inin üstüne taşıdı (üyenin commit'i korundu), betiklerin çalıştırma iznini geri verdi, `main` ve `teslim` etiketini gönderdi | `git log` | M. Yusuf Derdiyok |
 | 12 | Docker onarımı + Kafka kalıcılığı | Bozulmayı teşhis etti (üye Docker Desktop ayarını değiştirdi); resmî imajlarla doğrulama; kitte `KAFKA_LOG_DIRS` eksikliğini buldu, `analiz/kafka_kalicilik_testi.sh` ile önce/sonra ölçtü ve `docker-compose.yml`'yi düzeltti | `kanit/docker-katman-bozulmasi.txt`, `kanit/kafka-kalicilik-*.txt` | M. Yusuf Derdiyok |
-| 13 | Z9 pano + ekran görüntüleri | Kibana panosunu API ile kurdu (`analiz/kibana_pano_kur.py`); Spark UI, Kibana ve ortam görüntülerini ekransız Chromium ile aldı (`analiz/ekran_goruntusu.py`) — planın "elle" kuralından sapma, üyenin isteğiyle | `kanit/kibana-pano.png`, `spark-ui-*.png`, `ortam.png`, `kibana_pano_degerleri.txt` | Kadir Tuna Yiğit |
+| 13 | Z9 pano + ekran görüntüleri | Kibana panosunu API ile kurdu (`analiz/kibana_pano_kur.py`); Spark UI, Kibana ve ortam görüntülerini ekransız Chromium ile aldı (`analiz/ekran_goruntusu.py`) — planın "elle" kuralından sapma, üyenin isteğiyle | `kanit/kibana-pano.png`, `spark-ui-*.png`, `ortam.png`, `kibana_pano_degerleri.txt` | M. Yusuf Derdiyok |
 
 ## 3. YZ'nin yapmadığı / insanın yapması gereken
 
@@ -36,14 +36,15 @@
 
 ## 4. İş bölümü ve katkı beyanı
 
-Deneyler ve rapor bölümleri iki üye arasında ders puanlarına göre yaklaşık eşit bölündü. Her üye kendi bölümlerinin
-deneyini yürüttü, YZ çıktısını `kanit/` dosyalarıyla karşılaştırarak doğruladı ve sunumda savunmaktan sorumludur.
+Bölümler numara sırasıyla tam ortadan ikiye ayrıldı (sunum sırası da bu): ilk yarı Z0–Z6, ikinci yarı Z7–Z12.
+Her üye kendi bölümlerinin deneyini yürüttü, YZ çıktısını `kanit/` dosyalarıyla karşılaştırarak doğruladı ve sunumda
+savunmaktan sorumludur.
 
-| Üye | Bölümler (puan) | Deneyler / betikler |
+| Üye | Bölümler (puan) | Deneyler / betikler / kanıt |
 |---|---|---|
-| Kadir Tuna Yiğit (B221210378) | Z5 toplu hat (10), Z10 veri kalitesi (7), Z3 bölümleme/sıcak nokta (7), Z6 servis deposu (4), Z9 pano (3), Z11 hata deneyi betiği (Z11'in yarısı, 10) — **41** | `is/toplu_is.py`, `analiz/z3_toplu_sicak_nokta.py`, `analiz/z3_partition_olcum.py`, `analiz/z6_*`, `analiz/grafikler.py`, `analiz/kibana_pano_kur.py`, `analiz/z11_hata_deneyi.py` |
-| M. Yusuf Derdiyok (G231210381) | Z8 akış hattı (10), Z11 akış kırılma deneyleri E1–E6 (Z11'in yarısı, 10), Z2 dosya biçimi (5), Z4 nesne deposu (3), Z7 tablo biçimi (5), Z1 ölçek (3), ortam/Docker/Kafka kalıcılığı — **36 + ortam** | `analiz/z8_akis_olcum.py`, `analiz/akis_deneyi.sh`, `analiz/z8_acks_olcum.py`, `analiz/z2_z4_depolama_olcum.py`, `analiz/z7_*`, `analiz/z1_olcek.py`, `analiz/kafka_kalicilik_testi.sh` |
-| Birlikte | Z0 mimari ve garanti tablosu (8), Z12 YZ beyanı, README, rapor ve sunum | `kanit/RAPOR_GIRDILERI.md` |
+| Kadir Tuna Yiğit (B221210378) — 1. yarı | Z0 mimari ve garanti tablosu (8), Z1 ölçek (3), Z2 dosya biçimi (5), Z3 bölümleme/çoğaltma (7), Z4 nesne deposu (3), Z5 toplu hat (10), Z6 servis deposu (4) — **40** | ortam kurulumu (`dogrula.sh`), `analiz/z1_olcek.py`, `analiz/z2_z4_depolama_olcum.py`, `analiz/z3_*`, `is/toplu_is.py`, `analiz/z6_*` |
+| M. Yusuf Derdiyok (G231210381) — 2. yarı | Z7 tablo biçimi (5), Z8 akış hattı (10), Z9 pano (3), Z10 veri kalitesi (7), Z11 nerede kırılır (20), Z12 YZ beyanı — **45** | `analiz/z7_*`, `analiz/z8_*`, `analiz/akis_deneyi.sh` (E1–E6), `analiz/kibana_pano_kur.py`, `analiz/grafikler.py`, `analiz/z11_hata_deneyi.py`, `analiz/kafka_kalicilik_testi.sh`, bu dosya |
+| Birlikte | README, rapor ve sunumun bütünlüğü | `kanit/RAPOR_GIRDILERI.md` |
 
 ## 5. Kural
 
