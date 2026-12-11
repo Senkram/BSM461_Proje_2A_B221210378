@@ -286,7 +286,7 @@ Ortam deneylerden sonra sağlıklı: Kafka `healthy` (`kirilma-deneyi.txt` sonu)
 
 ## Z12 — YZ beyanı
 
-`kanit/yz-kullanim.md` — `[DOLDURULACAK]` alanları üyeler doldurmalı.
+`kanit/yz-kullanim.md` — araçlar (Claude Code ve Claude sohbet, ikisi de Claude Opus 5.5), adım adım YZ işi, doğrulayan üye ve iş bölümü (§4).
 
 ---
 
@@ -300,7 +300,6 @@ Ortam deneylerden sonra sağlıklı: Kafka `healthy` (`kirilma-deneyi.txt` sonu)
 | `message.timeout.ms` aşımında üretici kaybı | Ölçülmedi | Kafka 5 dk+ kapatılmadı |
 | Delta `OPTIMIZE`/`VACUUM` | Yapılmadı | Küçük dosya problemi ölçüldü, çözüm compaction ile gösterildi (Z4) |
 | Sıfırdan deneme (boş klasör, `down -v`) | **Kısmen** — bu makinede resmî imajlar temiz indirilip `./dogrula.sh --tam` ✅ (imaj ve container'lar sıfırdan; volume'lar eski). Temiz klonla tam deneme bir üye tarafından yapılmalı | `down -v` ölçüm ortamını silerdi |
-| Katkı beyanı (kim ne yaptı) | `[DOLDURULACAK]` | Üyeler: Kadir Tuna Yiğit (B221210378), M. Yusuf Derdiyok (G231210381) |
 
 ## Ekran görüntüleri — rapordaki yerleri
 
