@@ -1,0 +1,2 @@
+olcum_zamani_utc,elasticsearch_adresi,indeks,sorgu_tipi,istemci_konumu,isinma_sorgusu,olculen_sorgu,anahtar_alani,sorgulanan_farkli_anahtar,p50_ms,p95_ms,p99_ms,ortalama_ms,maksimum_ms,p99_esik_ms,p99_esigi_karsiliyor,yontem_notu
+2026-12-04T09:25:20.280929+00:00,http://elasticsearch:9200,stok_guncel,GET /stok_guncel/_doc/{magaza_id:urun_id},araclar container,100,1000,10000,957,0.712,1.127,1.448,0.780,13.315,200,True,"Sirali, rastgele stok-belgesi GET sorgulari; kalici HTTP baglantisi; 100 isinma + 1000 olcum. Tek dugumlu yerel Elasticsearch; eszamanli yuk testi degildir."

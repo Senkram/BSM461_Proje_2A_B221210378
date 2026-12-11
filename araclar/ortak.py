@@ -18,7 +18,7 @@ KOVALAR = ["ham", "islenmis", "tablolar"]          # ham veri · Parquet · Delt
 
 SABLONLAR = {
     "log":   {"konu": "web-loglari",  "anahtar": "ip",        "ad": "Web sunucu log analizi ve pano"},
-    "satis": {"konu": "satislar",     "anahtar": "urun_id",   "ad": "Gerçek zamanlı satış/stok takibi"},
+    "satis": {"konu": "satislar",     "anahtar": "magaza_id:urun_id", "ad": "Gerçek zamanlı satış/stok takibi"},
     "iot":   {"konu": "sensorler",    "anahtar": "sensor_id", "ad": "IoT sensör telemetrisi ve anomali"},
     "haber": {"konu": "haberler",     "anahtar": "kaynak",    "ad": "Metin/haber akışı analitiği"},
 }

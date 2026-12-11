@@ -124,7 +124,8 @@ kit/
 │   └── Dockerfile, s3.json   araç imajı ve S3 kimlik bilgileri
 └── is/
     ├── toplu_is.py           ⭐ TOPLU HAT İSKELETİ — ham JSON → Parquet → Delta → sorgu + explain()
-    ├── akis_iskelet.py       ⭐ AKIŞ HATTI İSKELETİ — Kafka → pencere + watermark → çıktı
+    ├── akis_iskelet.py       ⭐ GENEL AKIŞ HATTI İSKELETİ — Kafka → pencere + watermark
+    ├── satis_akis.py         Satış akışı — stok durumu/uyarısı + geçici/kesin saatlik ciro
     └── dogrula_spark.py      Spark denemesi (dogrula.sh --tam)
 ```
 
@@ -175,9 +176,12 @@ docker compose exec araclar python araclar/uretici.py --help
 | Şablon | Kafka konusu | Anahtar | Alanlar |
 |---|---|---|---|
 | `log` | `web-loglari` | `ip` | olay_zamani, ip, yontem, yol, durum, bayt, sure_ms, ajan |
-| `satis` | `satislar` | `urun_id` | olay_zamani, siparis_id, magaza_id, urun_id, adet, birim_fiyat, tur |
+| `satis` | `satislar` | `magaza_id:urun_id` | olay_id, olay_zamani, siparis_id, magaza_id, urun_id, adet, birim_fiyat, tur |
 | `iot` | `sensorler` | `sensor_id` | olay_zamani, sensor_id, bolge, sicaklik, nem, titresim |
 | `haber` | `haberler` | `kaynak` | olay_zamani, haber_id, kaynak, kategori, baslik, metin |
+
+Satış akışında aynı mağaza-ürün çiftinin olayları aynı Kafka bölümüne yönlenir; farklı mağazalar arasında sıra garantisi yoktur.
+Canlı satış akışında her özgün olay benzersiz `olay_id` taşır; kasıtlı tekrar aynı kimliği kullanır. `siparis_id` iş alanı olarak kalır.
 
 **Bilerek konan kusurlar:**
 
@@ -201,10 +205,15 @@ Aynı grup kodu her çalıştırmada **aynı** veriyi üretir; ölçümlerinizi 
 # Toplu hat (önce toplu veri üretin)
 docker compose exec spark spark-submit is/toplu_is.py --sablon log
 
-# Akış hattı (iki ayrı terminal)
+# Genel akış hattı (iki ayrı terminal)
 docker compose exec araclar python araclar/uretici.py --grup <kodunuz> --sablon iot --hiz 50
 docker compose exec spark spark-submit is/akis_iskelet.py --sablon iot
 #   çıktıyı S3'e yazmak için:  ... akis_iskelet.py --sablon iot --cikti s3
+
+# Satış akışı (önce Kibana ve Elasticsearch profilini açın; üreticiyi ikinci terminalde başlatın)
+docker compose --profile pano up -d
+docker compose exec spark spark-submit is/satis_akis.py --cikti es
+docker compose exec araclar python araclar/uretici.py --grup <kodunuz> --sablon satis --hiz 200
 
 # Arama (şablon 1 ve 4)
 docker compose --profile arama up -d
@@ -216,6 +225,71 @@ docker compose --profile servis up -d
 # DuckDB ile S3'teki Parquet'i sorgulamak (araclar kapsayıcısında Python)
 docker compose exec araclar python -c "import duckdb; c=duckdb.connect(); c.execute(\"INSTALL httpfs; LOAD httpfs; SET s3_endpoint='s3:8333'; SET s3_use_ssl=false; SET s3_url_style='path'; SET s3_access_key_id='bsm461'; SET s3_secret_access_key='bsm461-gizli'; SET s3_region='us-east-1'\"); print(c.sql(\"SELECT durum, count(*) FROM 's3://islenmis/log/*/*.parquet' GROUP BY 1 ORDER BY 2 DESC\"))"
 ```
+
+Satış hattı ham Kafka mesajlarını Delta biçiminde S3'te arşivler; Elasticsearch'e güncel mağaza-ürün stoğu,
+eşik geçiş uyarıları, geçici saatlik net ciro ve watermark sonrası kesinleşen saatlik net ciro yazar.
+Stok olayları mağaza-ürün anahtarı için Kafka ofset sırasıyla uygulanır. Satış adedi mevcut stoktan büyükse
+satışın tamamı reddedilir; stok değişmez ve ciroya eklenmez. Reddedilen olaylar `satis_reddedilen` indeksinde
+izlenir. İade stok miktarını değiştirmez; net cirodan düşülür. Stok uyarısı her mikro-yığın sonundaki duruma
+göre üretilir: o anda kritik değilken kritik duruma geçerse uyarır. Bir mikro-yığın içinde kritikleşip yeniden
+düzelen geçici stok düşüşleri uyarı üretmez.
+
+Elasticsearch'te `stok_guncel`, `stok_uyarilari`, `satis_reddedilen`, `ciro_saatlik_gecici` ve
+`ciro_saatlik_kesin` indekslerini görebilirsiniz. Kibana'da **Stack Management → Data Views → Create data view**
+ile `stok_*`, `satis_reddedilen` ve `ciro_saatlik_*` desenlerinde veri görünümleri oluşturun.
+Geliştirme çıktısı için `--cikti konsol` kullanılabilir. Elasticsearch kipinde her sorgunun ayrı kalıcı
+checkpoint'i vardır; aynı checkpoint ile yeniden başlatma Kafka ofsetlerinden devam eder. Yeni bir stok
+checkpoint'iyle başlatılan ham satış akışı `satislar` konusundaki yeni olaylardan başlar; geçmişi stok
+projeksiyonuna katmak için aşağıdaki yenileme aracını kullanın. Ciro akışı `satis_kararlari_v2` karar
+konusunu okur; yenileme aracı bu konuya geçmiş kararları yazar. 10 saniye tetikleme aralığı hedeftir;
+işlem yükü artarsa gerçek mikro-yığın süresi uzayabilir.
+
+Satış senaryosu kartının yük hedefi ortalama 200, tepe 400 olay/sn; uyarı yanıtı en geç 120 sn'dir.
+Geç olayların oranı %1'e, gecikmesi 10 dakikaya kadar çıkabilir; geç kaldığı için kayıp sınırı da %1'dir.
+Akışın 11 dakikalık watermark'ı, 10 dakikalık geç olay sınırına 1 dakika pay bırakır. Bu süre olayları
+bekletmez; geç olayları ve tekrar ayıklama durumunu daha uzun tutar. Kesin ciro, pencere sonu watermark
+11 dakikayı aştığında yazılır. `stok_uyarilari` içindeki `uyari_gecikmesi_ms`, Kafka kayıt zamanından
+uyarının akışta hazırlanmasına kadarki süreyi; `olay_gecikmesi_ms` ise olay-zamanı yaşı/geçliğini gösterir.
+
+**Z3 partition dağılımı ve Z6 servis sorgusu kanıtları:** Aşağıdaki salt-okunur ölçümler `araclar`
+kapsayıcısından çalıştırılır; çıktılar `kanit/z3_partition.csv` ve `kanit/z6_sorgu.csv` dosyalarına yazılır:
+
+```bash
+docker compose exec araclar python analiz/z3_partition_olcum.py
+docker compose exec araclar python analiz/z6_sorgu_olcum.py
+docker compose exec spark spark-submit analiz/z11_hata_deneyi.py
+```
+
+Z11 hata deneyi, kararlar ayrı bir Kafka konusuna yazıldıktan sonra ilk Elasticsearch yazımından
+önce tek seferlik hata üretir; aynı S3 checkpoint'iyle Structured Streaming sorgusunu yeniden
+başlatır. Girdi/karar Kafka konuları, `z11_` Elasticsearch indeksleri ve checkpoint bu deneye
+özel, rastgele kimliklidir. Üretim konuları ve indeksleri değiştirilmez. Ham karar konusundaki
+tekrarlar ile `olay_id` başına tekil ciro, stok, uyarı ve ret sayıları `kanit/z11_hata_deneyi.csv`
+dosyasında raporlanır. Deney kaynakları tekrar inceleme için silinmeden bırakılır.
+
+Z3 ölçümü mevcut `satislar` konusunu baştan sona tüketir, Kafka'ya kayıt üretmez ve ofsetleri commit etmez.
+Mevcut 50.475 kayıtta partition dağılımı sırasıyla %30,06, %41,18 ve %28,76'dır; en yüksek/en düşük
+partition kayıt oranı 1,432'dir. 30 kaydın anahtarı yoktur; bunlar bozuk test kayıtlarıdır. Bu sonuç mevcut
+yük karışımının anlık dağılımıdır, partition sayısını tek başına artırma gerekçesi değildir.
+
+Z6 ölçümü, 10.000 stok anahtarı arasından rastgele ve seri seçilen 1.000 `stok_guncel` belge GET sorgusunun
+öncesinde 100 ısınma sorgusu çalıştırır. Son ölçümde p99 1,448 ms, en yüksek süre 13,315 ms olmuştur;
+bu, tek düğümlü yerel Elasticsearch'te 200 ms p99 eşiğini karşılar. Bu nokta-sorgusu ölçümü eşzamanlı yükü
+veya ayrı bir uygulama API'sini temsil etmez; üretim ya da yoğun yük garantisi olarak yorumlanmamalıdır.
+
+**Projeksiyonları Kafka geçmişinden yeniden kurmak:** Önce çalışan satış akışını durdurun. Komut önce
+yalnızca kuru deneme yapar; hesaplanan sayıları kontrol ettikten sonra `--execute` ekleyerek çalıştırın:
+
+```bash
+docker compose exec spark spark-submit is/satis_projeksiyon_yenile.py
+docker compose exec spark spark-submit is/satis_projeksiyon_yenile.py --execute
+```
+
+Yenileme `stok_guncel`, `stok_uyarilari`, `satis_reddedilen`, `ciro_saatlik_gecici` ve
+`ciro_saatlik_kesin` Elasticsearch indekslerini silip yeniden oluşturur ve ciro geçmişi için
+`satis_kararlari_v2` konusunu doldurur. Ham `satislar` Kafka konusu ve S3/Delta arşivi değiştirilmez.
+İşlem tamamlanınca satış akışını yeniden başlatın. Mevcut Kafka geçmişi büyüdükçe yeniden oynatma daha
+uzun sürebilir.
 
 Kendi dosyalarınızı `kit/is/` ya da `kit/` altındaki herhangi bir klasöre koyun; kapsayıcılar `kit/` klasörünü
 `/kit` olarak görür. Bilgisayarınızda düzenlediğiniz dosya anında kapsayıcının içinde de değişir.

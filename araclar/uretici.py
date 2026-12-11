@@ -266,6 +266,16 @@ def kirlet(o, r, oran):
     return o
 
 
+def kafka_mesaj_anahtari(sablon, olay, anahtar):
+    if sablon == "satis":
+        magaza_id = olay.get("magaza_id")
+        urun_id = olay.get("urun_id")
+        if magaza_id is None or urun_id is None:
+            return None
+        return f"{magaza_id}:{urun_id}".encode("utf-8")
+    return str(olay.get(anahtar, "")).encode("utf-8")
+
+
 # ─────────────────────────────────────────────────────────── kipler
 def akis(a, olay, anahtar, r):
     from confluent_kafka import Producer
@@ -289,9 +299,12 @@ def akis(a, olay, anahtar, r):
                 o = olay(an)
                 if o is None:                       # o an bu kaynaktan olay yok (ör. susan sensör)
                     continue
+                olay_id = uuid.uuid4().hex if a.sablon == "satis" else None
                 o = {"olay_zamani": zaman_damgasi(an), **kirlet(o, r, a.kirli_orani)}
+                if olay_id is not None:
+                    o["olay_id"] = olay_id
                 deger = json.dumps(o, ensure_ascii=False).encode("utf-8")
-                anah = str(o.get(anahtar, "")).encode("utf-8")
+                anah = kafka_mesaj_anahtari(a.sablon, o, anahtar)
                 p.produce(konu, key=anah, value=deger)
                 if r.random() < a.tekrar_orani:                 # aynı olay ikinci kez
                     p.produce(konu, key=anah, value=deger)
