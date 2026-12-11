@@ -7,7 +7,9 @@
 | Şube | **2A** |
 | Şablon | **Şablon 2 — satış/stok** (`--sablon satis`) |
 | Üyeler | Kadir Tuna Yiğit (B221210378) · M. Yusuf Derdiyok (G231210381) |
-| Teslim etiketi | `teslim` (değerlendirilen commit: `git rev-parse teslim`) |
+| Depo | https://github.com/Senkram/BSM461_Proje_2A_B221210378 |
+| Teslim etiketi | [`teslim`](https://github.com/Senkram/BSM461_Proje_2A_B221210378/tree/teslim) — değerlendirilen commit bu etiketin gösterdiği commit'tir ([etiketler](https://github.com/Senkram/BSM461_Proje_2A_B221210378/tags); yerelde `git rev-parse teslim^{commit}`). Commit kimliği raporun kapağında ve SABIS'tedir. |
+| Rapor / sunum | SABIS: `BSM461_Proje_2A_B221210378.pdf`, `BSM461_Proje_2A_B221210378_sunum.pdf` |
 
 Bir mağaza zincirinin (20 mağaza, 500 ürün) satış, iade ve stok girişi olaylarından **anlık stok, kritik stok
 uyarısı, reddedilen satış ve saatlik net ciro** üreten akış hattı ile **geçmiş günleri analiz eden** toplu hat.
@@ -28,6 +30,33 @@ servis sorgusu **p99 ≤ 200 ms**.
                               ─► boyut join (urunler, magazalar) ─► 2 toplu soru ─► kanit/*.csv, grafikler
 ```
 
+## Öne çıkan sonuçlar
+
+Sayıların hepsi `kanit/` dosyalarından gelir; ayrıntı ve kaynak dosyası için [`kanit/RAPOR_GIRDILERI.md`](kanit/RAPOR_GIRDILERI.md).
+
+| Konu | Sonuç | Kanıt |
+|---|---|---|
+| Kart koşulu (200 olay/s, %1 geç ≤10 dk) | geç kalıp atılan olay **0**; uyarı gecikmesi p99 **14,0 s** (sınır 120 s) | `kanit/akis_deneyleri.csv` (E1) |
+| Kart dışı geç veri (%30 geç, ≤30 dk) | **%18,95** kayıp — 11 dk watermark'ın bedeli (ön hesap ≈%19,3) | `kanit/akis_deneyleri.csv` (E3) |
+| Akış işi çöker (`kill -9`, 30 s) / Kafka 60 s kesilir | ikisinde de kayıp 0; E4 çift karar 0, uyarı p99 60,1 s · E6 48.000/48.000 teslim, uyarı max 78,7 s | `kanit/akis_E4_yeniden_baslatma.txt`, `kanit/kirilma-deneyi.txt` |
+| Yazım ortasında hata (Z11 betiği) | **PASS** — ham ciro 220 ↔ tekilleştirilmiş 110 | `kanit/z11_hata_deneyi.csv` |
+| JSON ↔ Parquet (aynı sorgu) | 0,860 s ↔ 0,216 s | `kanit/z2_z4_depolama.txt` |
+| Küçük dosya (2.800 dosya) ↔ birleştirilmiş | sorgu 4,703 s ↔ 0,283 s | `kanit/z4_dosya_duzeni.csv` |
+| Yarıda kesilen yazma | çıplak Parquet okunamaz hâle geldi; Delta tablosu değişmedi | `kanit/delta-atomik-deney.txt` |
+| Servis sorgusu (ES, 4 erişim deseni) | p99 1,1–8,5 ms (sınır 200 ms) | `kanit/z6_ciro_sorgu.csv` |
+| Kafka kalıcılığı (kit ayarı ↔ düzeltme) | container yeniden oluşunca 1000 mesajdan 0 ↔ 1000 kaldı | `kanit/kafka-kalicilik-*.txt` |
+
+**Pano (Z9)** — `kanit/kibana-pano.png`:
+
+![Kibana panosu](kanit/kibana-pano.png)
+
+**Toplu hat (Z5)** — Spark UI: [`kanit/spark-ui-1.png`](kanit/spark-ui-1.png), [`kanit/spark-ui-2-sql.png`](kanit/spark-ui-2-sql.png) ·
+**Veri kalitesi / analiz (Z10)** — [`grafik1`](kanit/grafik1_kategori_ciro_iade.png), [`grafik2`](kanit/grafik2_urun_carpiklik.png),
+[`grafik3`](kanit/grafik3_gun_saat_isi.png), [`grafik4`](kanit/grafik4_magaza_ciro.png) · **Ortam** — [`kanit/ortam.png`](kanit/ortam.png)
+
+**YZ beyanı ve iş bölümü:** [`kanit/yz-kullanim.md`](kanit/yz-kullanim.md) — araç Claude Opus 5.5; Z0–Z6 Kadir Tuna Yiğit,
+Z7–Z12 M. Yusuf Derdiyok.
+
 ---
 
 ## 1. Gereksinimler
@@ -41,8 +70,10 @@ servis sorgusu **p99 ≤ 200 ms**.
 ## 2. Sıfırdan kurulum ve çalıştırma (sırayla)
 
 ```bash
-# 0) Depo kökü
+# 0) Depoyu teslim etiketiyle al
+git clone https://github.com/Senkram/BSM461_Proje_2A_B221210378.git
 cd BSM461_Proje_2A_B221210378
+git checkout teslim                  # değerlendirilen sürüm
 export MSYS_NO_PATHCONV=1            # yalnızca Windows Git Bash
 
 # 1) Çekirdek + Elasticsearch + Kibana (ilk seferde imajlar iner, araclar imajı derlenir)
@@ -59,9 +90,12 @@ docker compose exec araclar python araclar/stok.py --grup B221210378      # → 
 docker compose exec araclar python -m unittest discover -s araclar -v     # stok ve üretici birim testleri
 ```
 
-### 2.1 Toplu hat (Z5, Z2, Z4, Z7, Z10)
+### 2.1 Toplu hat (Z1, Z5, Z2, Z4, Z7, Z10)
 
 ```bash
+# Ölçek hesabı (Z1): örnek olay boyutundan günlük/yıllık hacim (kanit/z1_olcek.csv)
+docker compose exec araclar python analiz/z1_olcek.py
+
 # Ham veri: 14 günde 2.000.000 olay (s3://ham/satis/ önce silinir)
 docker compose exec araclar python araclar/uretici.py --grup B221210378 --sablon satis --toplu 2000000 --gun 14 | tee kanit/uretim-toplu.txt
 
@@ -102,6 +136,7 @@ docker compose exec araclar python analiz/z6_ciro_sorgu_olcum.py     # 4 erişim
 docker compose exec araclar python analiz/z3_partition_olcum.py      # Kafka bölüm dağılımı (kanit/z3_partition.csv)
 docker compose exec araclar python analiz/z8_acks_olcum.py           # acks/idempotent bedeli (kanit/z8_acks.csv)
 docker compose exec spark spark-submit analiz/z11_hata_deneyi.py 2>&1 | tee kanit/z11_hata_deneyi.log
+bash analiz/kafka_kalicilik_testi.sh 2>&1 | tee kanit/kafka-kalicilik-sonra-duzeltme.txt   # Kafka verisi yeniden oluşturmada kalıyor mu
 ```
 
 **Pano (Z9):** `docker compose exec araclar python analiz/kibana_pano_kur.py [--bas ISO --bit ISO]` veri görünümlerini ve
@@ -173,9 +208,9 @@ ve `satis_kararlari_v2`'yi doldurur; ham `satislar` konusu ve S3/Delta arşivi d
 | `.gitignore` | `docker-compose.override.yml` (makineye özel ayar, depoya girmez) |
 | `README.md` | Proje README'si; kitin orijinal README'si `docs/KIT_README.md` |
 
-**Bu bilgisayara özel not (depoda değil):** Ölçümlerin yapıldığı Windows makinede Docker Desktop bir çökme sırasında
+**Ölçüm makinesine özel not:** Ölçümlerin yapıldığı Windows makinede Docker Desktop bir çökme sırasında
 containerd katmanlarını yarım bıraktı (`apache/kafka:4.0.0` içinde `libjvm.so` 20 MiB'ta kesik → JVM "Bus error";
-seaweedfs amd64 taban katmanı "failed to stat parent"). Bu makinede yerel `docker-compose.override.yml` ile aynı
+seaweedfs amd64 taban katmanı "failed to stat parent"). O sırada yerel (depoda olmayan) `docker-compose.override.yml` ile aynı
 sürümün `apache/kafka-native:4.0.0` (GraalVM yerel derleme) ve seaweedfs `linux/386` yapısı kullanıldı; bu
 README'deki ölçümler bu düzenle alındı. 11 Aralık'ta Docker Desktop'ın imaj deposu containerd'den klasik `overlay2`'ye
 alınarak (Settings → General → "Use containerd for pulling and storing images" kapalı) imajlar temiz indirildi; override
